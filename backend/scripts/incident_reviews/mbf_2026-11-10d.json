@@ -1,0 +1,31 @@
+{
+ "event": "Mahesh Babu Foundation — negative posts & comments",
+ "reviewed_on": "2026-11-10",
+ "reviewed_by": "Claude (manual read), batch 4",
+ "items": [
+  {
+   "item_type": "post",
+   "item_id": "ac873e06-882f-42d6-bb3d-faa54aa58c27",
+   "text_preview": "@TheOGFan_ @AlwaysRamCharan @MBfoundationorg Few hours back",
+   "about": true,
+   "sentiment": "neutral",
+   "category": null,
+   "severity": "low",
+   "evidence": null,
+   "summary": "User asking the foundation for help for his mother in ICU (not about the allegation)",
+   "language": "en"
+  },
+  {
+   "item_type": "post",
+   "item_id": "03a1e5a9-0a62-4fce-b6b1-6657fa16e8d6",
+   "text_preview": "Ilanti lanja laPBour fans digajaradam emo siggu lekunda",
+   "about": true,
+   "sentiment": "supportive",
+   "category": null,
+   "severity": "low",
+   "evidence": "laPBour fans digajaradam emo siggu lekunda",
+   "summary": "Condemns Prabhas fans for stooping this low",
+   "language": "te"
+  }
+ ]
+}

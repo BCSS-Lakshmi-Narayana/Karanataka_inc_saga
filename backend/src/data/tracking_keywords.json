@@ -1,0 +1,1749 @@
+{
+  "_meta": {
+    "purpose": "Grievance tracking keywords (Grievances → Tracking Keywords). Researched 2026-11-30 from Oct–Nov 2026 Karnataka news; see each row's evidence. Read by scripts/seed_grievance_tracking.js in addition to its inline list.",
+    "fields": "direction: anti_govt | pro_govt | anti_opposition | pro_opposition | issue. Stance is still decided per post by the pipeline — direction documents why the term is tracked.",
+    "review": "Check per-keyword hit counts after the first runs; deactivate low-yield terms from the UI."
+  },
+  "keywords": [
+    {
+      "keyword": "ಸ್ಟಿಂಗ್ ಆಪರೇಷನ್",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "sting operation row",
+      "evidence": "Fabricated Siddaramaiah video (Sep 2026); Yathindra blames Congress insiders (Oct 24); arrests Nov 2026. Hans India, ThePrint, Organiser",
+      "priority": "high"
+    },
+    {
+      "keyword": "sting operation Siddaramaiah",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "siddaramaiah",
+      "topic": "sting operation row",
+      "evidence": "HDK says sting forced Siddaramaiah out (Deccan Chronicle, TNM, Oct–Nov 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Sting Samrat",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "dk-shivakumar",
+      "topic": "sting operation row",
+      "evidence": "HDK called DKS \"Sting Samrat of Karnataka\" (Oct 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಸ್ಟಿಂಗ್ ಸಾಮ್ರಾಟ್",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "dk-shivakumar",
+      "topic": "sting operation row",
+      "evidence": "Kannada form of HDK jibe; spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಯತೀಂದ್ರ ಸಿದ್ದರಾಮಯ್ಯ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "sting operation row",
+      "evidence": "Minister Yathindra alleges Congress insiders (Puttur ticket aspirant) behind sting, Oct 2026",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಹನಿಟ್ರ್ಯಾಪ್",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "honey trap / CD politics",
+      "evidence": "Kannada form of #HoneyTrap (in hashtagSignals, Latin only); resurfaced with sting row",
+      "priority": "medium"
+    },
+    {
+      "keyword": "कर्नाटक स्टिंग ऑपरेशन",
+      "kind": "keyword",
+      "language": "hi",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "sting operation row",
+      "evidence": "Hindi national coverage of the row",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಹಾಲು ದರ ಏರಿಕೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "milk price hike",
+      "evidence": "Cabinet approved Nandini milk +₹8/l from Nov 1 2026 (newkerala, ThePrint)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಮೊಸರು ದರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "milk price hike",
+      "evidence": "Curd +₹14/l; DKS told KMF to cut curd price (Nov 2 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Nandini milk price",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "milk price hike",
+      "evidence": "English coverage of the Nov 2026 hike",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಬಸ್ ಟಿಕೆಟ್ ದರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "bus fare hike",
+      "evidence": "Bus fares raised across 4 RTCs on Nov 4 2026 (KSRTC max ₹9, BMTC max ₹10)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಬಸ್ ಪ್ರಯಾಣ ದರ ಏರಿಕೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "bus fare hike",
+      "evidence": "Standard Kannada media phrasing, Nov 2026",
+      "priority": "high"
+    },
+    {
+      "keyword": "BMTC fare hike",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "bus fare hike",
+      "evidence": "Bengaluru commuters, Nov 2026",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಕೆಎಸ್‌ಆರ್‌ಟಿಸಿ ದರ ಏರಿಕೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "bus fare hike",
+      "evidence": "Kannada script avoids Kerala KSRTC noise",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಬೆಲೆ ಏರಿಕೆ ಬರೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "price hikes",
+      "evidence": "Common Kannada headline idiom (\"price-hike branding\")",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Karnataka price rise protest",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "price hikes",
+      "evidence": "BJP Freedom Park protest Nov 11; statewide stir from Nov 23 (UNI, OneIndia)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "कर्नाटक दूध महंगा",
+      "kind": "keyword",
+      "language": "hi",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "milk price hike",
+      "evidence": "Hindi coverage of Nandini hike",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ದಿವಾಳಿ ಸರ್ಕಾರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "state finances",
+      "evidence": "Yediyurappa: \"government is bankrupt\" at price-hike protest (South First, Nov 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Karnataka bankrupt",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "state finances",
+      "evidence": "BJP line after Finance Dept \"limited fiscal space\" note (Sep 17 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಶ್ವೇತಪತ್ರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "state finances",
+      "evidence": "Vijayendra demands white paper on finances (Organiser, Sep 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Karnataka pending bills",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "state finances",
+      "evidence": "₹36,136 cr pending bills flagged by Finance Dept (Sep 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಎಟಿಎಂ ಸರ್ಕಾರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "ATM sarkara",
+      "evidence": "Kannada plain-text form; only Latin \"ATM sarkara\" is tracked today",
+      "priority": "high"
+    },
+    {
+      "keyword": "ATM sarkar",
+      "kind": "keyword",
+      "language": "kn-roman",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "ATM sarkara",
+      "evidence": "Hindi-style spelling variant of the tracked \"ATM sarkara\"",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಕಮಿಷನ್ ಸರ್ಕಾರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "commission charge",
+      "evidence": "BJP turning the 40% line back on Congress; contractor complaints over pending bills",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಲಂಚಾವತಾರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "corruption",
+      "evidence": "Kannada term for rampant bribery; citizen complaints",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಜನವಿರೋಧಿ ಸರ್ಕಾರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "general attack",
+      "evidence": "BJP protest language, Nov 2026",
+      "priority": "high"
+    },
+    {
+      "keyword": "ರೈತ ವಿರೋಧಿ ಸರ್ಕಾರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "farmer distress",
+      "evidence": "BSY: \"anti-farmer, anti-people\" (BJP padayatra, Sep 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಕಾಂಗ್ರೆಸ್ ಸರ್ಕಾರ ವಿಫಲ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "general attack",
+      "evidence": "Standard opposition framing",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Congress sarkara fail",
+      "kind": "keyword",
+      "language": "kn-roman",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "general attack",
+      "evidence": "Kanglish form of the same line",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಡಿಕೆಶಿ ರಾಜೀನಾಮೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "dk-shivakumar",
+      "topic": "resignation demand",
+      "evidence": "Ashoka demanded CM resignation over finances (Sep 2026); #DKSResign only in Latin",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ವಾಲ್ಮೀಕಿ ಹಗರಣ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "Valmiki corporation case",
+      "evidence": "Nagendra re-inducted Aug 3, resigned Aug 28 2026; CBI chargesheet; ED/CBI sought sanction",
+      "priority": "high"
+    },
+    {
+      "keyword": "B Nagendra Valmiki",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "Valmiki corporation case",
+      "evidence": "Name + case; \"Nagendra\" alone is a common name",
+      "priority": "medium"
+    },
+    {
+      "keyword": "#ValmikiScam",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "Valmiki corporation case",
+      "evidence": "In hashtagSignals (stance) but not yet a tracking keyword",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Bidadi township",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "dk-shivakumar",
+      "topic": "Bidadi township land",
+      "evidence": "GBIT final notification 7,335 acres (Jun 2026); JD(S)/BJP farmer protests (TNM, ThePrint)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಬಿಡದಿ ಟೌನ್‌ಶಿಪ್",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "dk-shivakumar",
+      "topic": "Bidadi township land",
+      "evidence": "Kannada coverage of same row",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಬಿಡದಿ ರೈತರು",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "Bidadi township land",
+      "evidence": "Farmer hunger strike / detentions",
+      "priority": "medium"
+    },
+    {
+      "keyword": "NICE land Shivakumar",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "dk-shivakumar",
+      "topic": "NICE land row",
+      "evidence": "HDK alleges DKS family NICE land deals (Organiser, Siasat, Aug–Sep 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ನೈಸ್ ಹಗರಣ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "dk-shivakumar",
+      "topic": "NICE land row",
+      "evidence": "Kannada form; spelling assumed",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಭೂಕಬಳಿಕೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "land grab",
+      "evidence": "Land-grab charge used on Bidadi and NICE",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಸಂಪುಟ ವಿಸ್ತರಣೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "cabinet expansion dissent",
+      "evidence": "Aug 3 2026 expansion: 19 ministers, no women, 10 districts unrepresented; rebels and resignations (DH, TNM)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಸಚಿವ ಸ್ಥಾನ ಆಕಾಂಕ್ಷಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "cabinet expansion dissent",
+      "evidence": "Disappointed aspirants language",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಕಾಂಗ್ರೆಸ್ ಅಸಮಾಧಾನ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "internal dissent",
+      "evidence": "Siddaramaiah \"miffed\" at inducted ministers (DH)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "no woman minister Karnataka",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "cabinet expansion dissent",
+      "evidence": "Cabinet has no woman minister (The Wire, TNM)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Karnataka portfolio allocation",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "dk-shivakumar",
+      "topic": "cabinet expansion dissent",
+      "evidence": "Ashoka swipe at portfolio delay; \"administrative paralysis\" (DH, TNM)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಅಧಿಕಾರ ಹಂಚಿಕೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "power sharing",
+      "evidence": "Kannada form of the power-sharing row; tracked only in English",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Siddu vs DKS",
+      "kind": "keyword",
+      "language": "kn-roman",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "power sharing",
+      "evidence": "Camp rivalry shorthand that outlived the June transition",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಗೃಹಲಕ್ಷ್ಮಿ ಹಣ ಬಾಕಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "scheme-gruha-lakshmi",
+      "topic": "guarantee delays",
+      "evidence": "Feb–Mar instalments unpaid; HC notice on PIL (May 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Gruha Lakshmi pending",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "scheme-gruha-lakshmi",
+      "topic": "guarantee delays",
+      "evidence": "English complaint form",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಗ್ಯಾರಂಟಿ ಸ್ಥಗಿತ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "guarantee delays",
+      "evidence": "Rumour/complaint that guarantees are being stopped amid fiscal stress",
+      "priority": "medium"
+    },
+    {
+      "keyword": "guarantee schemes stopped",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "guarantee delays",
+      "evidence": "English form of same",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಯುವನಿಧಿ ಹಣ ಬಂದಿಲ್ಲ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "scheme-yuva-nidhi",
+      "topic": "guarantee delays",
+      "evidence": "Beneficiary complaint phrasing",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಓಲೈಕೆ ರಾಜಕಾರಣ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "appeasement",
+      "evidence": "BJP staple (Muslim quota in contracts, Form 7 \"Bangladeshi voters\")",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಮುಸ್ಲಿಂ ಮೀಸಲಾತಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "appeasement",
+      "evidence": "Contract quota row; recurs in BJP protests",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Bangladeshi voters Karnataka",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "SIR / voter roll",
+      "evidence": "BJP: Congress \"protecting votes of Bangladeshis\" (South First, Oct 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಕಾನೂನು ಸುವ್ಯವಸ್ಥೆ ಹದಗೆಟ್ಟಿದೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "law and order",
+      "evidence": "Standard Kannada law-and-order attack",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Karnataka law and order",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "law and order",
+      "evidence": "English form; pairs with Mangaluru/coastal incidents",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Kharge Modi father remark",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "inc",
+      "topic": "Kharge remark",
+      "evidence": "BJP Freedom Park protest Oct 26 2026 over Kharge remarks on PM's father (Siasat)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಜಾತಿ ಸಮೀಕ್ಷೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "caste survey",
+      "evidence": "Re-survey word (\"ಸಮೀಕ್ಷೆ\"); list has only ಜಾತಿ ಗಣತಿ",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಒಳಮೀಸಲಾತಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "internal reservation",
+      "evidence": "Joined spelling (list has ಒಳ ಮೀಸಲಾತಿ); Lambani protest disrupted DKS event",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಲಂಬಾಣಿ ಮೀಸಲಾತಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "internal reservation",
+      "evidence": "Banjara/Lambani grievance over SC sub-quota",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Nagamohan Das report",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "internal reservation",
+      "evidence": "Justice Nagamohan Das commission (101 SC castes)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ನುಡಿದಂತೆ ನಡೆದಿದ್ದೇವೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "inc",
+      "topic": "guarantees",
+      "evidence": "Government/Congress signature line (\"we did as we said\")",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಪಂಚ ಗ್ಯಾರಂಟಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "inc",
+      "topic": "guarantees",
+      "evidence": "Most common Kannada name for the five guarantees",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಐದು ಗ್ಯಾರಂಟಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "inc",
+      "topic": "guarantees",
+      "evidence": "Variant",
+      "priority": "medium"
+    },
+    {
+      "keyword": "#ಪಂಚ_ಗ್ಯಾರಂಟಿ",
+      "kind": "hashtag",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "inc",
+      "topic": "guarantees",
+      "evidence": "Kannada hashtag form used by INC handles",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಗೃಹಲಕ್ಷ್ಮಿ ಹಣ ಜಮೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "scheme-gruha-lakshmi",
+      "topic": "guarantees",
+      "evidence": "Beneficiaries/minister posts when an instalment is credited",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಗೃಹಲಕ್ಷ್ಮೀ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "scheme-gruha-lakshmi",
+      "topic": "guarantees",
+      "evidence": "Long-ii spelling variant of ಗೃಹಲಕ್ಷ್ಮಿ, common in posts",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Griha Lakshmi",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "scheme-gruha-lakshmi",
+      "topic": "guarantees",
+      "evidence": "Spelling variant (national press, LiveLaw)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Gruhalakshmi",
+      "kind": "keyword",
+      "language": "kn-roman",
+      "direction": "issue",
+      "target": "scheme-gruha-lakshmi",
+      "topic": "guarantees",
+      "evidence": "Joined spelling (Organiser, many posts)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಗ್ಯಾರಂಟಿ ಫಲಾನುಭವಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "inc",
+      "topic": "guarantees",
+      "evidence": "Beneficiary testimonials",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Shakti scheme women",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "scheme-shakti",
+      "topic": "guarantees",
+      "evidence": "Free-travel success stories",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Karnataka model guarantees",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "inc",
+      "topic": "guarantees",
+      "evidence": "#KarnatakaModel is in hashtagSignals; paired here to avoid noise",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಕನಕಪುರ ಬಂಡೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "dk-shivakumar",
+      "topic": "DKS praise",
+      "evidence": "DKS supporter nickname (\"Kanakapura rock\")",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Kanakapura Bande",
+      "kind": "keyword",
+      "language": "kn-roman",
+      "direction": "pro_govt",
+      "target": "dk-shivakumar",
+      "topic": "DKS praise",
+      "evidence": "Romanised form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "#DKShivakumar",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "dk-shivakumar",
+      "topic": "DKS praise",
+      "evidence": "Hashtag token differs from tracked keyword; mostly supporters",
+      "priority": "medium"
+    },
+    {
+      "keyword": "#ಸಿದ್ದರಾಮಯ್ಯ",
+      "kind": "hashtag",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "siddaramaiah",
+      "topic": "Siddaramaiah praise",
+      "evidence": "Kannada hashtag used by supporters",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಅಹಿಂದ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "siddaramaiah",
+      "topic": "Siddaramaiah base",
+      "evidence": "AHINDA mobilisation around Siddaramaiah",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Brand Bengaluru",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "dk-shivakumar",
+      "topic": "Bengaluru development",
+      "evidence": "DKS signature Bengaluru programme (also mocked by BJP)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಬ್ರ್ಯಾಂಡ್ ಬೆಂಗಳೂರು",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "dk-shivakumar",
+      "topic": "Bengaluru development",
+      "evidence": "Kannada form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Shramik Niwas",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "state_government",
+      "topic": "development announcements",
+      "evidence": "Workers housing near industry, M B Patil, Nov 12 2026",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಶ್ರಮಿಕ ನಿವಾಸ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "state_government",
+      "topic": "development announcements",
+      "evidence": "Kannada form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಉಚಿತ ಬಸ್ ಪಾಸ್",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "state_government",
+      "topic": "development announcements",
+      "evidence": "Free student bus passes, DKS first cabinet (Jun 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಕಲ್ಯಾಣ ಕರ್ನಾಟಕ ಅಭಿವೃದ್ಧಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "state_government",
+      "topic": "development announcements",
+      "evidence": "DKS announced 10 new Kalyana Karnataka programmes",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ತಲಾ ಆದಾಯ ಕರ್ನಾಟಕ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "state_government",
+      "topic": "economy",
+      "evidence": "Per-capita income claim used by Congress",
+      "priority": "medium"
+    },
+    {
+      "keyword": "AI education Karnataka schools",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "dk-shivakumar",
+      "topic": "development announcements",
+      "evidence": "CM DKS AI education programme (Pioneer, ThePrint)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಜನಪರ ಸರ್ಕಾರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_govt",
+      "target": "state_government",
+      "topic": "general praise",
+      "evidence": "Pro-people government framing",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಮತ ಕಳ್ಳತನ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "SIR / vote chori",
+      "evidence": "Kannada vote chori; DKS dharna at CEO office Oct 1 2026 over Form 7 deletions",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಮತಗಳ್ಳತನ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "SIR / vote chori",
+      "evidence": "Joined spelling variant",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Form 7 Karnataka",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "SIR / vote chori",
+      "evidence": "DKS alleges 45 lakh deletions via Form 7; FIRs on BJP leaders (Federal, Pioneer)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಫಾರ್ಮ್ 7",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "SIR / vote chori",
+      "evidence": "Kannada form",
+      "priority": "high"
+    },
+    {
+      "keyword": "voter deletion Karnataka",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "SIR / vote chori",
+      "evidence": "English framing",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Kumaraswamy aide sting",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "hd-kumaraswamy",
+      "topic": "sting operation row",
+      "evidence": "Police trail reaches HDK aide; Priyank Kharge cites \"irrefutable technical evidence\" (ThePrint, South First)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಕುಮಾರಸ್ವಾಮಿ ಆಪ್ತ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "hd-kumaraswamy",
+      "topic": "sting operation row",
+      "evidence": "Kannada media \"HDK aide\" phrasing",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಪ್ರಜ್ವಲ್ ರೇವಣ್ಣ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "jds",
+      "topic": "Prajwal Revanna case",
+      "evidence": "Convicted, life term (Aug 2025); standing Congress attack",
+      "priority": "high"
+    },
+    {
+      "keyword": "Prajwal Revanna",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "jds",
+      "topic": "Prajwal Revanna case",
+      "evidence": "English form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "प्रज्वल रेवन्ना",
+      "kind": "keyword",
+      "language": "hi",
+      "direction": "anti_opposition",
+      "target": "jds",
+      "topic": "Prajwal Revanna case",
+      "evidence": "Hindi national coverage",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಪೆನ್ ಡ್ರೈವ್ ಪ್ರಕರಣ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "jds",
+      "topic": "Prajwal Revanna case",
+      "evidence": "Kannada shorthand for the case",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಅಪ್ಪ ಮಕ್ಕಳ ಪಕ್ಷ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "jds",
+      "topic": "Gowda family",
+      "evidence": "Congress jibe at JD(S) dynasty",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಕುಮಾರಸ್ವಾಮಿ ಕುಟುಂಬ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "hd-kumaraswamy",
+      "topic": "Gowda family",
+      "evidence": "DKS: HDK family amassed real-estate wealth",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಆಪರೇಷನ್ ಕಮಲ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "Operation Kamala",
+      "evidence": "Revived whenever Congress rifts surface",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Operation Kamala",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "Operation Kamala",
+      "evidence": "English form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "40 ಪರ್ಸೆಂಟ್ ಸರ್ಕಾರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "40% / PayCM legacy",
+      "evidence": "Kannada form of 40% campaign; #40PercentSarkara only in hashtagSignals",
+      "priority": "medium"
+    },
+    {
+      "keyword": "#PayCM",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "40% / PayCM legacy",
+      "evidence": "In hashtagSignals, not tracked; BJP inverts it, so body decides",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಕೋವಿಡ್ ಹಗರಣ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "BJP-era scams",
+      "evidence": "Cunha commission on BJP-era COVID purchases",
+      "priority": "medium"
+    },
+    {
+      "keyword": "PSI recruitment scam",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "BJP-era scams",
+      "evidence": "BJP-era scam Congress cites",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಬಿಜೆಪಿ ಭಿನ್ನಮತ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "BJP infighting",
+      "evidence": "Yatnal vs BSY family feud; state president succession delayed",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಯತ್ನಾಳ್",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "BJP infighting",
+      "evidence": "Expelled MLA; distinctive surname; attacks BSY family and Congress",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Yatnal CD factory",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "BJP infighting",
+      "evidence": "Yatnal: BJP has its own \"CD factory\", wants CBI probe (Siasat, Nov 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಹೊಂದಾಣಿಕೆ ರಾಜಕಾರಣ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "BJP infighting",
+      "evidence": "Yatnal charge that Vijayendra runs adjustment politics with Congress",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಕೇಂದ್ರದ ಅನ್ಯಾಯ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "injustice to Karnataka",
+      "evidence": "Tax share, NDRF delay framing",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಕರ್ನಾಟಕಕ್ಕೆ ಅನ್ಯಾಯ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "injustice to Karnataka",
+      "evidence": "Variant",
+      "priority": "medium"
+    },
+    {
+      "keyword": "injustice to Karnataka",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "injustice to Karnataka",
+      "evidence": "English form",
+      "priority": "high"
+    },
+    {
+      "keyword": "#JusticeForKarnataka",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "injustice to Karnataka",
+      "evidence": "State campaign \"Justice for Karnataka – Fair Share, Strong Federalism\"",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ನಮ್ಮ ತೆರಿಗೆ ನಮ್ಮ ಹಕ್ಕು",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "tax devolution",
+      "evidence": "Kannada #MyTaxMyRight; 16th FC share 4.13%",
+      "priority": "medium"
+    },
+    {
+      "keyword": "#MyTaxMyRight",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "tax devolution",
+      "evidence": "In hashtagSignals, not tracked",
+      "priority": "medium"
+    },
+    {
+      "keyword": "NDRF Karnataka drought",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "drought relief from Centre",
+      "evidence": "State seeks ₹20,585–22,400 cr NDRF for 226 drought taluks (Oct–Nov 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಎನ್‌ಡಿಆರ್‌ಎಫ್ ಹಣ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "drought relief from Centre",
+      "evidence": "Kannada form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Upper Bhadra funds",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "injustice to Karnataka",
+      "evidence": "₹5,300 cr Union promise not released",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಕಳಸಾ ಬಂಡೂರಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "Mahadayi",
+      "evidence": "Mahadayi project name in North Karnataka",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Hindi imposition Bengaluru",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "bjp",
+      "topic": "Hindi imposition",
+      "evidence": "Karnataka-specific replacement for bare \"Hindi imposition\" (matches TN)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಬಿಜೆಪಿ ಪ್ರತಿಭಟನೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "bjp",
+      "topic": "BJP mobilisation",
+      "evidence": "Freedom Park Nov 11; statewide stir from Nov 23 2026",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಜೆಡಿಎಸ್ ಪ್ರತಿಭಟನೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "jds",
+      "topic": "JD(S) mobilisation",
+      "evidence": "Bidadi, price hikes",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಜನಾಕ್ರೋಶ ಯಾತ್ರೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "bjp",
+      "topic": "BJP yatra",
+      "evidence": "Kannada form; Latin janaakrosha in hashtagSignals only",
+      "priority": "medium"
+    },
+    {
+      "keyword": "BJP padayatra Karnataka",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_opposition",
+      "target": "bjp",
+      "topic": "BJP yatra",
+      "evidence": "10-day Raichur–Ballari padayatra (Sep 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಡಬಲ್ ಎಂಜಿನ್ ಸರ್ಕಾರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "bjp",
+      "topic": "BJP slogans",
+      "evidence": "Kannada form of #DoubleEngineSarkara",
+      "priority": "medium"
+    },
+    {
+      "keyword": "#BJPKarnataka",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "pro_opposition",
+      "target": "bjp",
+      "topic": "BJP slogans",
+      "evidence": "Hashtag token differs from tracked keyword",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಪಂಚರತ್ನ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "jds",
+      "topic": "JD(S) slogans",
+      "evidence": "Kannada form of JD(S) Pancharatna (Latin in hashtagSignals)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಆರ್. ಅಶೋಕ್",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "r-ashoka",
+      "topic": "LoP",
+      "evidence": "Common spelling with halant (list has ಆರ್. ಅಶೋಕ)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ವಿಪಕ್ಷ ನಾಯಕ ಅಶೋಕ್",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "r-ashoka",
+      "topic": "LoP",
+      "evidence": "Kannada media style",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಬಿ.ವೈ. ವಿಜಯೇಂದ್ರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "bjp",
+      "topic": "BJP state president",
+      "evidence": "Full form (list has only bare ವಿಜಯೇಂದ್ರ)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಸಿ.ಟಿ. ರವಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "bjp",
+      "topic": "BJP leaders",
+      "evidence": "Detained at Nov 11 protest",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಎಚ್.ಡಿ. ಕುಮಾರಸ್ವಾಮಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "hd-kumaraswamy",
+      "topic": "JD(S) leaders",
+      "evidence": "Disambiguates the common name ಕುಮಾರಸ್ವಾಮಿ",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಹೆಚ್.ಡಿ. ಕುಮಾರಸ್ವಾಮಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "hd-kumaraswamy",
+      "topic": "JD(S) leaders",
+      "evidence": "ಹೆಚ್ spelling variant, equally common",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಎಚ್‌ಡಿಕೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "hd-kumaraswamy",
+      "topic": "JD(S) leaders",
+      "evidence": "HDK in Kannada script",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ನಿಖಿಲ್ ಕುಮಾರಸ್ವಾಮಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "jds",
+      "topic": "JD(S) leaders",
+      "evidence": "Led Bidadi padayatra; Kannada form not tracked",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಪ್ರಹ್ಲಾದ್ ಜೋಶಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "bjp",
+      "topic": "Union ministers",
+      "evidence": "Disputes tax-devolution claims",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಶೋಭಾ ಕರಂದ್ಲಾಜೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "pro_opposition",
+      "target": "bjp",
+      "topic": "Union ministers",
+      "evidence": "Kannada form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@BSYBJP",
+      "kind": "handle",
+      "language": "en",
+      "direction": "pro_opposition",
+      "target": "bjp",
+      "topic": "BJP leaders",
+      "evidence": "B S Yediyurappa X handle; verify before seeding",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@CTRavi_BJP",
+      "kind": "handle",
+      "language": "en",
+      "direction": "pro_opposition",
+      "target": "bjp",
+      "topic": "BJP leaders",
+      "evidence": "C T Ravi X handle; verify before seeding",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಬರ ಪರಿಹಾರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "drought relief",
+      "evidence": "226 taluks drought-hit; ₹2,500 first instalment, ₹5,000 total (Nov 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಬರಪೀಡಿತ ತಾಲೂಕು",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "drought relief",
+      "evidence": "Replace bare ಬರ (2 chars, matches ಬರುತ್ತೆ etc.)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "drought relief Karnataka",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "drought relief",
+      "evidence": "English form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಬೆಳೆ ಪರಿಹಾರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "crop compensation",
+      "evidence": "Crop-loss estimates ₹27,576 cr+ (South First)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಬೆಳೆ ವಿಮೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "crop insurance",
+      "evidence": "Farmer complaints",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಕಬ್ಬು ಬೆಲೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "sugarcane price",
+      "evidence": "North Karnataka sugarcane stir (seasonal, Nov)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಮೆಕ್ಕೆಜೋಳ ಖರೀದಿ ಕೇಂದ್ರ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "maize procurement",
+      "evidence": "BJP/farmers demand procurement centres",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಗೊಬ್ಬರ ಕೊರತೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "fertiliser shortage",
+      "evidence": "Recurrent urea/DAP shortage blame game",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ನೀರಿನ ಸಮಸ್ಯೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "water",
+      "evidence": "Drought year; drinking-water complaints",
+      "priority": "high"
+    },
+    {
+      "keyword": "Bengaluru water tanker",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "water",
+      "evidence": "Tanker mafia / shortage complaints",
+      "priority": "medium"
+    },
+    {
+      "keyword": "BWSSB",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "water",
+      "evidence": "Bengaluru water board, tagged in complaints",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಕರೆಂಟ್ ಇಲ್ಲ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "power",
+      "evidence": "Colloquial power-cut complaint in Kannada script",
+      "priority": "high"
+    },
+    {
+      "keyword": "current illa",
+      "kind": "keyword",
+      "language": "kn-roman",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "power",
+      "evidence": "Kanglish form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "BESCOM",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "power",
+      "evidence": "Bengaluru power utility; most-tagged in outages",
+      "priority": "high"
+    },
+    {
+      "keyword": "ಬೆಸ್ಕಾಂ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "power",
+      "evidence": "Kannada form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಲೋಡ್ ಶೆಡ್ಡಿಂಗ್",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "power",
+      "evidence": "Load-shedding complaints",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಪಂಪ್‌ಸೆಟ್ ವಿದ್ಯುತ್",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "power",
+      "evidence": "Farm pumpset power hours",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "power",
+      "evidence": "BESCOM smart-meter cost row",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ರಸ್ತೆ ಹದಗೆಟ್ಟಿದೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "roads",
+      "evidence": "Broken-road complaints outside Bengaluru",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಜಿಬಿಎ ಚುನಾವಣೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "GBA polls",
+      "evidence": "SC deadline Dec 31 2026 for five corporations; BJP \"Dubari Bengaluru\" pitch",
+      "priority": "high"
+    },
+    {
+      "keyword": "ದುಬಾರಿ ಬೆಂಗಳೂರು",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "GBA polls",
+      "evidence": "BJP GBA campaign theme \"Dubari Bengaluru\" (South First); spelling assumed",
+      "priority": "medium"
+    },
+    {
+      "keyword": "e-khata Bengaluru",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "Bengaluru civic",
+      "evidence": "e-Khata / B-Khata property grievances",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಆಸ್ತಿ ತೆರಿಗೆ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "property tax",
+      "evidence": "Property tax / garbage cess complaints",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಬೆಂಗಳೂರು ಕಸ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "Bengaluru garbage",
+      "evidence": "Kannada form (only English tracked)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "BMTC",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "bus",
+      "evidence": "Bengaluru bus service complaints",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಉಚಿತ ಬಸ್",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "bus",
+      "evidence": "Shakti free bus, crowding complaints",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಪಿಂಕ್ ಲೈನ್ ಮೆಟ್ರೋ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "Namma Metro",
+      "evidence": "PM inaugurated Pink Line Nov 15 2026; credit war (Hans India)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಬಿಪಿಎಲ್ ಕಾರ್ಡ್",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "ration",
+      "evidence": "BPL card cancellation row",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಪಡಿತರ ಚೀಟಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "ration",
+      "evidence": "Ration-card grievances",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ನ್ಯಾಯಬೆಲೆ ಅಂಗಡಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "ration",
+      "evidence": "Fair-price shop complaints",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ವೃದ್ಧಾಪ್ಯ ವೇತನ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "pension",
+      "evidence": "Old-age pension delays",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಮಾಸಾಶನ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "pension",
+      "evidence": "Monthly pension, social security",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಅತಿಥಿ ಶಿಕ್ಷಕರು",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "education",
+      "evidence": "Guest teachers' recurring protests",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಕೆಪಿಎಸ್‌ಸಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "recruitment",
+      "evidence": "KPSC irregularities; HDK attack (2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ಎಸ್‌ಐಆರ್ ಮತದಾರರ ಪಟ್ಟಿ",
+      "kind": "keyword",
+      "language": "kn",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "SIR / voter roll",
+      "evidence": "SIR voter-roll revision (both sides)",
+      "priority": "medium"
+    }
+  ]
+}

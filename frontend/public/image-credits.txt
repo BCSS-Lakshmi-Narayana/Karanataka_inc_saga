@@ -1,0 +1,11 @@
+SANKET Karnataka - image credits (all from Wikimedia Commons; downloaded 2026-11-30)
+
+cm-portrait.jpg        D. K. Shivakumar - "Dkshivakumar.png" by Qbeats00, CC0 (cropped)
+leader-portrait-2.jpg  Siddaramaiah - President's Secretariat, Government Open Data Licence - India (cropped)
+party-logo.png/.svg    Indian National Congress hand logo - public domain
+state-1.jpg            "Lighting of Vidhana Soudha" by Yashaswi.jayakumar, CC BY-SA 4.0 (resized)
+state-2.jpg            "Mysore Palace Morning" by Muhammad Mahdi Karim, GFDL 1.2 (resized)
+state-3.jpg            "Wide angle of Galigopuram of Virupaksha Temple, Hampi (04) (cropped)" by iMahesh, CC BY-SA 4.0 (resized)
+state-4.jpg            "Jog Falls 05092016" by Nikhilb239, CC BY 3.0 (resized)
+
+Sources: https://commons.wikimedia.org/wiki/File:<file name above>

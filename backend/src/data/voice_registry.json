@@ -1,0 +1,302 @@
+{
+  "_meta": {
+    "purpose": "Voice classification only (cmDashboardController.classifyVoice): who an account IS when its posts arrive through keyword or mention search. NOT seeded as monitored sources, so it costs no API quota. side: ours = our own voice, opposition = rival's voice, neutral = news/institution (never counted as public opinion).",
+    "updated": "2026-11-30"
+  },
+  "accounts": [
+    {
+      "platform": "x",
+      "identifier": "@tv9kannada",
+      "display_name": "TV9 Kannada",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "https://www.youtube.com/@tv9kannada",
+      "display_name": "TV9 Kannada",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "facebook",
+      "identifier": "https://facebook.com/Tv9Kannada",
+      "display_name": "TV9 Kannada",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "instagram",
+      "identifier": "@tv9_kannada_official",
+      "display_name": "TV9 Kannada",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@publictvnews",
+      "display_name": "Public TV",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "https://www.youtube.com/@PublicTV",
+      "display_name": "Public TV",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@AsianetNewsSN",
+      "display_name": "Asianet Suvarna News",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "https://www.youtube.com/@AsianetSuvarnaNews",
+      "display_name": "Asianet Suvarna News",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@News18Kannada",
+      "display_name": "News18 Kannada",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCa-vioGhe2btBcZneaPonKA",
+      "display_name": "News18 Kannada",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@NewsFirstKan",
+      "display_name": "NewsFirst Kannada",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "https://www.youtube.com/@NewsFirstKannada",
+      "display_name": "NewsFirst Kannada",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@ZeeKannadaNews",
+      "display_name": "Zee Kannada News",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@prajavani",
+      "display_name": "Prajavani",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCG2MSP_dMe0MUTZu28vIvbA",
+      "display_name": "Prajavani",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@Vijaykarnataka",
+      "display_name": "Vijay Karnataka",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "https://www.youtube.com/@VijayKarnataka",
+      "display_name": "Vijay Karnataka",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@udayavani_web",
+      "display_name": "Udayavani",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@KannadaPrabha",
+      "display_name": "Kannada Prabha",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@DeccanHerald",
+      "display_name": "Deccan Herald",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCHDXXHPrz-1GVbK_qk82hBQ",
+      "display_name": "Deccan Herald",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@THBengaluru",
+      "display_name": "The Hindu - Bengaluru / Karnataka",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@TOIBengaluru",
+      "display_name": "TOI Bengaluru",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@BangaloreMirror",
+      "display_name": "Bangalore Mirror",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@Star_Of_Mysore",
+      "display_name": "Star of Mysore",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@TheSouthfirst",
+      "display_name": "South First",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCLdWyrYFUUx6DxCp3ovH3jQ",
+      "display_name": "CM of Karnataka (CMO)",
+      "category": "government",
+      "side": "ours"
+    },
+    {
+      "platform": "x",
+      "identifier": "@KarnatakaVarthe",
+      "display_name": "DIPR Karnataka (Karnataka Varthe)",
+      "category": "government",
+      "side": "ours"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCXRJj2t3FgRUZtCqRuh8kOA",
+      "display_name": "Karnataka Varthe (DIPR)",
+      "category": "government",
+      "side": "ours"
+    },
+    {
+      "platform": "x",
+      "identifier": "@DgpKarnataka",
+      "display_name": "DG & IGP Karnataka",
+      "category": "government",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@BlrCityPolice",
+      "display_name": "Bengaluru City Police",
+      "category": "government",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@ceo_karnataka",
+      "display_name": "Chief Electoral Officer, Karnataka",
+      "category": "government",
+      "side": "neutral"
+    },
+    {
+      "platform": "facebook",
+      "identifier": "https://www.facebook.com/INCKarnataka/",
+      "display_name": "Karnataka Congress (KPCC)",
+      "category": "party",
+      "side": "ours"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UClGZkrSaoazgsx7xtQ5quZw",
+      "display_name": "INC Karnataka",
+      "category": "party",
+      "side": "ours"
+    },
+    {
+      "platform": "x",
+      "identifier": "@IYCKarnataka",
+      "display_name": "Karnataka Youth Congress",
+      "category": "party",
+      "side": "ours"
+    },
+    {
+      "platform": "x",
+      "identifier": "@DrParameshwara",
+      "display_name": "Dr G Parameshwara (Deputy CM, Revenue)",
+      "category": "political",
+      "side": "ours"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCfQoV1U2LXM59mySEIChHSw",
+      "display_name": "Siddaramaiah",
+      "category": "political",
+      "side": "ours"
+    },
+    {
+      "platform": "x",
+      "identifier": "@HariprasadBK2",
+      "display_name": "B K Hariprasad (KPCC President)",
+      "category": "political",
+      "side": "ours"
+    },
+    {
+      "platform": "x",
+      "identifier": "@PriyankKharge",
+      "display_name": "Priyank Kharge (Home, IT & BT Minister)",
+      "category": "political",
+      "side": "ours"
+    },
+    {
+      "platform": "x",
+      "identifier": "@krishnabgowda",
+      "display_name": "Krishna Byre Gowda (Greater Bengaluru, Parliamentary Affairs)",
+      "category": "political",
+      "side": "ours"
+    },
+    {
+      "platform": "x",
+      "identifier": "@MBPatil",
+      "display_name": "M B Patil (Industries Minister)",
+      "category": "political",
+      "side": "ours"
+    },
+    {
+      "platform": "x",
+      "identifier": "@kharge",
+      "display_name": "Mallikarjun Kharge (AICC President)",
+      "category": "political",
+      "side": "ours"
+    }
+  ]
+}

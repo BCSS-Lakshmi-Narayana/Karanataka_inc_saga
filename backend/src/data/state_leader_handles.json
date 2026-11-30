@@ -1,0 +1,570 @@
+{
+  "_meta": {
+    "purpose": "Official social-media accounts of Karnataka leaders, parties and government bodies. Merged into politicalData.js / politicalEntities.js so the sentiment pipeline recognises a leader when a post names the handle and when the leader/party is the AUTHOR. The client is the ruling INC: inc party accounts and every `government` account count as OWN voice in classifyVoice; bjp/jds accounts count as opposition.",
+    "researched": "2026-11-30. Every X handle read directly via api.fxtwitter.com (public profile JSON: name, bio, followers, verification type). Office-holders cross-checked against Wikipedia \"Shivakumar ministry\" (tables as of 22 Sep 2026). YouTube channel ids read from the channel page.",
+    "status": "CONFIRMED = X 'government' badge + matching bio, or bio naming the current office plus a large following consistent with the person; LIKELY = the profile's own bio names the person and a current/recent office. Accounts with tiny followings, empty bios or outdated offices are left out (see 'not_found' in the research notes); leave a field absent rather than guess.",
+    "keys": "people are keyed by the politicalData.js leader id; Lok Sabha MPs 'mp-<seat>'; other MLAs 'ac:<acKey>'; parties by party id (inc, bjp, jds); 'government' holds non-person official accounts. The CM's Office account (@CMofKarnataka) is filed under dk-shivakumar, as Goa files @goacm under the CM.",
+    "maintenance": "When a handle changes, edit it here with a source URL, then run `npm run test:sentiment`."
+  },
+  "people": {
+    "dk-shivakumar": [
+      {
+        "platform": "x",
+        "handle": "DKShivakumar",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/DKShivakumar (read 2026-11-30); bio \"Chief Minister, Karnataka | Congressman\"; 702,830 followers"
+      },
+      {
+        "platform": "x",
+        "handle": "CMofKarnataka",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/CMofKarnataka (read 2026-11-30); bio \"Official Page of the Chief Minister's Office, Karnataka\"; 1,633,392 followers; X government badge",
+        "note": "CM's Office account"
+      },
+      {
+        "platform": "youtube",
+        "handle": "CMofKarnataka",
+        "status": "LIKELY",
+        "source": "https://www.youtube.com/@CMofKarnataka",
+        "note": "channel UCLdWyrYFUUx6DxCp3ovH3jQ; CM's Office channel"
+      }
+    ],
+    "g-parameshwara": [
+      {
+        "platform": "x",
+        "handle": "DrParameshwara",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/DrParameshwara (read 2026-11-30); bio \"Deputy Chief Minister of Karnataka | Former KPCC President (2010-2018) | MLA Koratagere\"; 168,759 followers"
+      }
+    ],
+    "kj-george": [
+      {
+        "platform": "x",
+        "handle": "thekjgeorge",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/thekjgeorge (read 2026-11-30); bio \"Minister for Energy & Tourism, Government of Karnataka | MLA, Sarvagna Nagar\"; 103,338 followers"
+      }
+    ],
+    "mb-patil": [
+      {
+        "platform": "x",
+        "handle": "MBPatil",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/MBPatil (read 2026-11-30); bio \"Minister for Commerce & Industries, Infrastructure GoK\"; 117,780 followers"
+      }
+    ],
+    "satish-jarkiholi": [
+      {
+        "platform": "x",
+        "handle": "JarkiholiSatish",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/JarkiholiSatish (read 2026-11-30); bio \"PWD Minister, Govt. of Karnataka\"; 19,097 followers"
+      }
+    ],
+    "krishna-byre-gowda": [
+      {
+        "platform": "x",
+        "handle": "krishnabgowda",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/krishnabgowda (read 2026-11-30); bio \"Minister for Greater Bengaluru Development & Minister for Parliamentary Affairs, Govt of Karnataka | MLA Byatarayanapura\"; 160,749 followers"
+      }
+    ],
+    "priyank-kharge": [
+      {
+        "platform": "x",
+        "handle": "PriyankKharge",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/PriyankKharge (read 2026-11-30); bio \"Chittapur MLA : Minister of Home, e-Governance, Electronics, IT & BT\"; 235,294 followers"
+      }
+    ],
+    "ut-khader": [
+      {
+        "platform": "x",
+        "handle": "utkhader",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/utkhader (read 2026-11-30); bio \"Minister for Health & Family Welfare & Waqf & Hajj GOK, MLA Mangaluru\"; 64,485 followers"
+      }
+    ],
+    "eshwar-khandre": [
+      {
+        "platform": "x",
+        "handle": "eshwar_khandre",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/eshwar_khandre (read 2026-11-30); bio \"Cabinet Minister for Rural Development and Panchayat Raj Govt of Karnataka | MLA - Bhalki\"; 58,678 followers",
+        "note": "NOT @EshwarKhandre (17 followers, empty bio)"
+      }
+    ],
+    "yathindra-siddaramaiah": [
+      {
+        "platform": "x",
+        "handle": "Dr_Yathindra_S",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/Dr_Yathindra_S (read 2026-11-30); bio \"Official Account | Minister for Urban Development, GoK | MLC\"; 36,888 followers"
+      }
+    ],
+    "ramalinga-reddy": [
+      {
+        "platform": "x",
+        "handle": "RLR_BTM",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/RLR_BTM (read 2026-11-30); bio \"Minister for Forest, Ecology & Environment - Karnataka | MLA - BTM Layout\"; 80,025 followers"
+      }
+    ],
+    "zameer-ahmed-khan": [
+      {
+        "platform": "x",
+        "handle": "BZZameerAhmedK",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/BZZameerAhmedK (read 2026-11-30); bio \"Cabinet Minister for Housing GOK || MLA-Chamarajpet, Bengaluru\"; 62,678 followers"
+      }
+    ],
+    "santosh-lad": [
+      {
+        "platform": "x",
+        "handle": "SantoshSLadINC",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/SantoshSLadINC (read 2026-11-30); bio \"Minister for Labour & Employment, GoK | MLA Kalaghatagi\"; 14,516 followers",
+        "note": "NOT @santoshslad (1.8K followers, bio still says Ex-Minister/Ex-MLA)"
+      }
+    ],
+    "rizwan-arshad": [
+      {
+        "platform": "x",
+        "handle": "ArshadRizwan",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/ArshadRizwan (read 2026-11-30); bio \"Minister for Food, Civil Supplies & Consumer Affairs, Karnataka | MLA – Shivajinagar\"; 64,515 followers"
+      }
+    ],
+    "laxman-savadi": [
+      {
+        "platform": "x",
+        "handle": "LaxmanSavadi",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/LaxmanSavadi (read 2026-11-30); bio \"Ex Deputy Chief Minister Of Karnataka | Minister for Co-operation GoK | MLA- Athani\"; 48,048 followers"
+      }
+    ],
+    "ajay-singh": [
+      {
+        "platform": "x",
+        "handle": "ajaydharamsingh",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/ajaydharamsingh (read 2026-11-30); bio \"Minister, Government of Karnataka Minor Irrigation | Science & Technology | MLA, Jewargi\"; 15,183 followers"
+      }
+    ],
+    "siddaramaiah": [
+      {
+        "platform": "x",
+        "handle": "siddaramaiah",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/siddaramaiah (read 2026-11-30); bio \"Chief Minister of Karnataka (2023-2026, 2013-2018)\"; 1,120,170 followers",
+        "note": "Former CM, MLA Varuna — OWN camp"
+      },
+      {
+        "platform": "youtube",
+        "handle": "SiddaramaiahOfficial",
+        "status": "LIKELY",
+        "source": "https://www.youtube.com/@SiddaramaiahOfficial",
+        "note": "channel UCfQoV1U2LXM59mySEIChHSw"
+      }
+    ],
+    "kpcc-president": [
+      {
+        "platform": "x",
+        "handle": "HariprasadBK2",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/HariprasadBK2 (read 2026-11-30); bio \"President Karnataka Pradesh Congress Committee.\"; 14,626 followers",
+        "note": "B. K. Hariprasad, KPCC president since 3 Jun 2026 (MLC)"
+      }
+    ],
+    "dk-suresh": [
+      {
+        "platform": "x",
+        "handle": "DKSureshINC",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/DKSureshINC (read 2026-11-30); bio \"Former 3-time MP for Bangalore Rural Lok Sabha Constituency | Congressman\"; 46,242 followers"
+      }
+    ],
+    "randeep-surjewala": [
+      {
+        "platform": "x",
+        "handle": "rssurjewala",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/rssurjewala (read 2026-11-30); bio \"Member of Parliament & Member, CWC. General Secretary, Indian National Congress\"; 1,769,082 followers; X government badge",
+        "note": "AICC general secretary in-charge Karnataka (with Gujarat since Sep 2026)"
+      }
+    ],
+    "mallikarjun-kharge": [
+      {
+        "platform": "x",
+        "handle": "kharge",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/kharge (read 2026-11-30); bio \"President, Indian National Congress | Leader of the Opposition, Rajya Sabha\"; 835,540 followers; X government badge"
+      }
+    ],
+    "rahul-gandhi": [
+      {
+        "platform": "x",
+        "handle": "RahulGandhi",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/RahulGandhi (read 2026-11-30); bio \"Leader of Opposition, Lok Sabha | Member of Parliament, Raebareli\"; 28,635,345 followers; X government badge"
+      }
+    ],
+    "priyanka-gandhi": [
+      {
+        "platform": "x",
+        "handle": "priyankagandhi",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/priyankagandhi (read 2026-11-30); bio \"Member of Parliament, Wayanad\"; 5,958,889 followers; X government badge"
+      }
+    ],
+    "kc-venugopal": [
+      {
+        "platform": "x",
+        "handle": "kcvenugopalmp",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/kcvenugopalmp (read 2026-11-30); bio \"Lok Sabha MP, Alappuzha | General Secretary (Organisation) @INCIndia\"; 350,396 followers; X government badge"
+      }
+    ],
+    "r-ashoka": [
+      {
+        "platform": "x",
+        "handle": "RAshokaBJP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/RAshokaBJP (read 2026-11-30); bio \"Leader of the Opposition- Karnataka Legislative Assembly\"; 145,592 followers"
+      }
+    ],
+    "by-vijayendra": [
+      {
+        "platform": "x",
+        "handle": "BYVijayendra",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/BYVijayendra (read 2026-11-30); bio \"State President @BJP4Karnataka | MLA, Shikaripura\"; 141,721 followers"
+      }
+    ],
+    "bs-yediyurappa": [
+      {
+        "platform": "x",
+        "handle": "BSYBJP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/BSYBJP (read 2026-11-30); bio \"Former Chief Minister of Karnataka\"; 1,111,236 followers"
+      }
+    ],
+    "basavaraj-bommai": [
+      {
+        "platform": "x",
+        "handle": "BSBommai",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/BSBommai (read 2026-11-30); bio \"Member of Parliament, Haveri - Gadag Constituency and Former Chief Minister of Karnataka\"; 521,571 followers"
+      }
+    ],
+    "pralhad-joshi": [
+      {
+        "platform": "x",
+        "handle": "JoshiPralhad",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/JoshiPralhad (read 2026-11-30); bio \"Union Minister ... Member of Parliament (Dharwad)\"; 270,528 followers; X government badge"
+      }
+    ],
+    "shobha-karandlaje": [
+      {
+        "platform": "x",
+        "handle": "ShobhaBJP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/ShobhaBJP (read 2026-11-30); bio \"Union Minister of State for MSME and Labour & Employment\"; 312,995 followers; X government badge"
+      }
+    ],
+    "ct-ravi": [
+      {
+        "platform": "x",
+        "handle": "CTRavi_BJP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/CTRavi_BJP (read 2026-11-30); bio \"MLC KARNATAKA, Proud Kannadiga, BJP Karyakarta\"; 351,703 followers"
+      }
+    ],
+    "tejasvi-surya": [
+      {
+        "platform": "x",
+        "handle": "Tejasvi_Surya",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/Tejasvi_Surya (read 2026-11-30); bio \"BJP Karyakarta | MP for Bengaluru South\"; 1,307,219 followers; X government badge"
+      }
+    ],
+    "by-raghavendra": [
+      {
+        "platform": "x",
+        "handle": "BYRBJP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/BYRBJP (read 2026-11-30); bio \"Member of Parliament, Shivamogga Loksabha Constituency\"; 63,745 followers; X government badge"
+      }
+    ],
+    "narendra-modi": [
+      {
+        "platform": "x",
+        "handle": "narendramodi",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/narendramodi (read 2026-11-30); bio \"Prime Minister of India\"; 106,872,718 followers; X government badge"
+      }
+    ],
+    "amit-shah": [
+      {
+        "platform": "x",
+        "handle": "AmitShah",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/AmitShah (read 2026-11-30); bio \"Union Home Minister, Minister of Cooperation and MP, Gandhinagar\"; 36,543,408 followers; X government badge"
+      }
+    ],
+    "nitin-nabin": [
+      {
+        "platform": "x",
+        "handle": "NitinNabin",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/NitinNabin (read 2026-11-30); bio \"National President, Bharatiya Janata Party\"; 177,134 followers"
+      }
+    ],
+    "bl-santhosh": [
+      {
+        "platform": "x",
+        "handle": "blsanthosh",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/blsanthosh (read 2026-11-30); bio \"National General Secretary (Org), BJP\"; 500,279 followers"
+      }
+    ],
+    "nirmala-sitharaman": [
+      {
+        "platform": "x",
+        "handle": "nsitharaman",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/nsitharaman (read 2026-11-30); bio \"Minister of Finance and Corporate Affairs. MP (RS) representing Karnataka\"; 5,556,176 followers; X government badge"
+      }
+    ],
+    "hd-kumaraswamy": [
+      {
+        "platform": "x",
+        "handle": "hd_kumaraswamy",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/hd_kumaraswamy (read 2026-11-30); bio \"Member of Parliament -Mandya | Union Minister Of Heavy Industries and Steel - GOI | Former Chief Minister-Karnataka\"; 603,887 followers"
+      }
+    ],
+    "hd-deve-gowda": [
+      {
+        "platform": "x",
+        "handle": "H_D_Devegowda",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/H_D_Devegowda (read 2026-11-30); bio \"Former Prime Minister of India | Member of Parliament - Rajya Sabha | National President, Janata Dal (Secular)\"; 254,496 followers; X government badge"
+      }
+    ],
+    "nikhil-kumaraswamy": [
+      {
+        "platform": "x",
+        "handle": "Nikhil_Kumar_K",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/Nikhil_Kumar_K (read 2026-11-30); bio \"State Youth President, Janata Dal (Secular)\"; 41,570 followers"
+      }
+    ],
+    "mp-bangalore-central": [
+      {
+        "platform": "x",
+        "handle": "PCMohanMP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/PCMohanMP (read 2026-11-30); bio \"4th-term BJP LS MP for Bangalore Central\"; 105,954 followers; X government badge",
+        "note": "P. C. Mohan"
+      }
+    ],
+    "mp-chikkballapur": [
+      {
+        "platform": "x",
+        "handle": "DrSudhakar_",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/DrSudhakar_ (read 2026-11-30); bio \"Kannadiga | Nationalist | MP\"; 325,857 followers",
+        "note": "Dr K. Sudhakar"
+      }
+    ],
+    "mp-dakshina-kannada": [
+      {
+        "platform": "x",
+        "handle": "CaptBrijesh",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/CaptBrijesh (read 2026-11-30); bio \"MP - Dakshina Kannada Loksabha Constituency | State Secretary - BJP Karnataka\"; 18,777 followers",
+        "note": "Capt. Brijesh Chowta"
+      }
+    ],
+    "mp-mysore": [
+      {
+        "platform": "x",
+        "handle": "yaduveerwadiyar",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/yaduveerwadiyar (read 2026-11-30); bio \"Member of Parliament, Mysore-Kodagu\"; 15,348 followers",
+        "note": "Yaduveer Krishnadatta Chamaraja Wadiyar"
+      }
+    ],
+    "mp-udupi-chikmagalur": [
+      {
+        "platform": "x",
+        "handle": "KotasBJP",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/KotasBJP (read 2026-11-30); bio \"MP, Udupi Chikkamagalore; Lok Sabha whip\"; 71,981 followers",
+        "note": "Kota Srinivas Poojary"
+      }
+    ],
+    "cn-ashwath-narayan": [
+      {
+        "platform": "x",
+        "handle": "drashwathcn",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/drashwathcn (read 2026-11-30); 301841 followers",
+        "note": "fxtwitter 2026-11-30: MLA Malleshwaram, former DCM. Press in 2025-26 names him BJP state spokesperson ('govt ignored warnings', 'non-performing govt'). None of his last 20 X posts named Congress; he a"
+      }
+    ],
+    "chalavadi-narayanaswamy": [
+      {
+        "platform": "x",
+        "handle": "NswamyChalavadi",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/NswamyChalavadi (read 2026-11-30); 2841 followers",
+        "note": "fxtwitter 2026-11-30: bio 'Leader of Opposition, Karnataka Legislative Council'. 9 of the last 20 posts attack Congress and DKS. Only 2.8k followers, below the 5k bar; kept because he holds an officia"
+      }
+    ],
+    "ac:bijapurcity": [
+      {
+        "platform": "x",
+        "handle": "BasanagoudaBJP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/BasanagoudaBJP (read 2026-11-30); 63712 followers",
+        "note": "fxtwitter 2026-11-30: bio 'MLA Vijayapura'. Still attacks Congress, e.g. 'ಬಿಟ್ಟಿ ಭಾಗ್ಯ… ಗ್ಯಾರಂಟಿ ಸರ್ಕಾರ #CongressFailsKarnataka'. 4 of the last 20 posts are on the govt. Posts less often (20 posts ove"
+      }
+    ],
+    "ac:hublidharwadwest": [
+      {
+        "platform": "x",
+        "handle": "BelladArvind",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/BelladArvind (read 2026-11-30); 10464 followers",
+        "note": "fxtwitter 2026-11-30: bio 'Deputy Leader of Opposition'. 11 of the last 20 posts attack the govt, e.g. targeting CM @DKShivakumar over the Rs 800 cr Kawasaki investment. Low reach but very frequent."
+      }
+    ],
+    "ac:karkala": [
+      {
+        "platform": "x",
+        "handle": "karkalasunil",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/karkalasunil (read 2026-11-30); 55726 followers",
+        "note": "fxtwitter 2026-11-30: 4 of the last 20 posts attack the govt, e.g. 'Congress govt with 135 MLAs, a lonely CM!' on the ASHA workers' protest. Press: 'out of track and helpless' govt (Jan 2026)."
+      }
+    ],
+    "ac:rajajinagar": [
+      {
+        "platform": "x",
+        "handle": "nimmasuresh",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/nimmasuresh (read 2026-11-30); 304159 followers",
+        "note": "fxtwitter 2026-11-30: 4 of the last 20 posts attack the govt, e.g. sarcasm on the Rs 8/litre milk price hike as a 'Rajyotsava gift from DK Shivakumar'."
+      }
+    ],
+    "ac:mangalorecitynorth": [
+      {
+        "platform": "x",
+        "handle": "bharathshetty_y",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/bharathshetty_y (read 2026-11-30); 14473 followers",
+        "note": "fxtwitter 2026-11-30: 7 of the last 18 posts are on the govt (protests with R Ashoka). Main coastal (Dakshina Kannada) voice."
+      }
+    ]
+  },
+  "parties": {
+    "inc": [
+      {
+        "platform": "x",
+        "handle": "INCKarnataka",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/INCKarnataka (read 2026-11-30); bio \"The Official Twitter Account of The Karnataka Pradesh Congress Commitee\"; 392,462 followers"
+      },
+      {
+        "platform": "facebook",
+        "handle": "INCKarnataka",
+        "status": "LIKELY",
+        "source": "linked from the @INCKarnataka X bio (http://facebook.com/INCKarnataka/)"
+      },
+      {
+        "platform": "youtube",
+        "handle": "INCKarnataka",
+        "status": "LIKELY",
+        "source": "https://www.youtube.com/@INCKarnataka",
+        "note": "channel UClGZkrSaoazgsx7xtQ5quZw"
+      },
+      {
+        "platform": "x",
+        "handle": "IYCKarnataka",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/IYCKarnataka (read 2026-11-30); bio \"Official Twitter account of Karnataka Pradesh Youth Congress Committee\"; 50,776 followers",
+        "note": "Karnataka Youth Congress"
+      }
+    ],
+    "bjp": [
+      {
+        "platform": "x",
+        "handle": "BJP4Karnataka",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/BJP4Karnataka (read 2026-11-30); bio \"Official account of BJP Karnataka\"; 540,295 followers"
+      }
+    ],
+    "jds": [
+      {
+        "platform": "x",
+        "handle": "JanataDal_S",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/JanataDal_S (read 2026-11-30); bio \"ಜಾತ್ಯತೀತ ಜನತಾದಳ ಪಕ್ಷದ ಅಧಿಕೃತ ಖಾತೆ | The Official Twitter Account - Janata Dal (S)\"; 68,088 followers",
+        "note": "NOT the YouTube @JanataDalSecular (\"jaydee s\", unofficial)"
+      }
+    ],
+    "aap": [
+      {
+        "platform": "x",
+        "handle": "AAPKarnataka",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/AAPKarnataka (read 2026-11-30); 20,619 followers; official bio"
+      }
+    ]
+  },
+  "government": {
+    "dipr-karnataka": [
+      {
+        "platform": "x",
+        "handle": "KarnatakaVarthe",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/KarnatakaVarthe (read 2026-11-30); bio \"Official Account of Department of Information and Public Relations, Government of Karnataka\"; 158,345 followers",
+        "note": "DIPR (\"Karnataka Varthe\")"
+      },
+      {
+        "platform": "youtube",
+        "handle": "KarnatakaVarthe",
+        "status": "LIKELY",
+        "source": "https://www.youtube.com/@KarnatakaVarthe",
+        "note": "channel UCXRJj2t3FgRUZtCqRuh8kOA; DIPR"
+      }
+    ],
+    "karnataka-police": [
+      {
+        "platform": "x",
+        "handle": "DgpKarnataka",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/DgpKarnataka (read 2026-11-30); bio \"Official handle of DG & IGP Karnataka. Head of Police Force, Karnataka State\"; 219,446 followers; X government badge"
+      }
+    ],
+    "ceo-karnataka": [
+      {
+        "platform": "x",
+        "handle": "ceo_karnataka",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/ceo_karnataka (read 2026-11-30); bio \"Official Twitter Handle of the Chief Electoral Officer, Karnataka\"; 32,699 followers; X government badge"
+      }
+    ],
+    "bengaluru-city-police": [
+      {
+        "platform": "x",
+        "handle": "BlrCityPolice",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/BlrCityPolice (read 2026-11-30); bio \"Official Twitter account of Bengaluru City Police\"; 1,403,759 followers; X government badge"
+      }
+    ]
+  }
+}

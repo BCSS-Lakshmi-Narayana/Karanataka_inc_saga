@@ -1,0 +1,68 @@
+{
+  "_meta": {
+    "description": "Karnataka — not yet populated. Statewide labour-market indicators from the Periodic Labour Force Survey (PLFS) Annual Report July 2023 - June 2024 (Appendix-A state tables) are intended here; the Karnataka rows have not been extracted yet, so every value is null in the same shape as the other deployments.",
+    "source": "NSO/MoSPI, Annual Report PLFS 2023-24 (July 2023 - June 2024), Karnataka rows (not yet extracted)",
+    "source_url": "https://www.mospi.gov.in/sites/default/files/publication_reports/AnnualReport_PLFS2023-24L2.pdf",
+    "vintage": "2023-24",
+    "definition": "Usual status (ps+ss), persons aged 15 years and above, unless a field name says otherwise.",
+    "granularity": "statewide",
+    "granularity_note": "PLFS publishes no district-level estimates. Use the Census 2011 file for district contrasts.",
+    "why_not_newer": null,
+    "cross_check": null
+  },
+  "statewide": {
+    "labour_force_participation_rate": null,
+    "lfpr_male": null,
+    "lfpr_female": null,
+    "work_participation_rate": null,
+    "wpr_male": null,
+    "wpr_female": null,
+    "lfpr_rural": null,
+    "lfpr_urban": null,
+    "sector_employment": {
+      "agriculture": null,
+      "manufacturing_and_industry": null,
+      "construction": null,
+      "services": null
+    },
+    "unemployment_rate": null,
+    "unemployment_rural": null,
+    "unemployment_urban": null,
+    "unemployment_youth_15_29": null,
+    "unemployment_female": null,
+    "unemployment_male": null,
+    "unemployment_female_urban": null,
+    "informal_sector_rural": null,
+    "informal_sector_urban": null,
+    "extra": {
+      "unemployment_female_rural": null,
+      "unemployment_male_rural": null,
+      "unemployment_male_urban": null,
+      "lfpr_male_rural": null,
+      "lfpr_female_rural": null,
+      "lfpr_male_urban": null,
+      "lfpr_female_urban": null,
+      "youth_15_29": {
+        "unemployment_rate": null,
+        "unemployment_male": null,
+        "unemployment_female": null,
+        "unemployment_rural": null,
+        "unemployment_urban": null,
+        "unemployment_female_urban": null,
+        "lfpr": null,
+        "wpr": null
+      },
+      "unemployment_rate_cws_15plus": null,
+      "unemployment_rate_cws_rural": null,
+      "unemployment_rate_cws_urban": null,
+      "all_india_unemployment_rate_15plus": null,
+      "all_india_youth_unemployment_15_29": null,
+      "sample_non_agri_workers": {
+        "rural": null,
+        "urban": null,
+        "total": null
+      }
+    }
+  },
+  "latest_headline_2025": null
+}

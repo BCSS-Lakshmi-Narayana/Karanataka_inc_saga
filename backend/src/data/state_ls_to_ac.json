@@ -1,0 +1,282 @@
+{
+  "chikkodi": [
+    "NIPPANI",
+    "CHIKKODI-SADALGA",
+    "ATHANI",
+    "KAGWAD",
+    "KUDACHI",
+    "RAIBAG",
+    "HUKKERI",
+    "YEMKANMARDI"
+  ],
+  "belgaum": [
+    "ARABHAVI",
+    "GOKAK",
+    "BELGAUM UTTAR",
+    "BELGAUM DAKSHIN",
+    "BELGAUM RURAL",
+    "BAILHONGAL",
+    "SAUNDATTI YELLAMMA",
+    "RAMDURG"
+  ],
+  "uttarakannada": [
+    "KHANAPUR",
+    "KITTUR",
+    "HALIYAL",
+    "KARWAR",
+    "KUMTA",
+    "BHATKAL",
+    "SIRSI",
+    "YELLAPUR"
+  ],
+  "bagalkot": [
+    "MUDHOL",
+    "TERDAL",
+    "JAMKHANDI",
+    "BILGI",
+    "BADAMI",
+    "BAGALKOT",
+    "HUNGUND",
+    "NARGUND"
+  ],
+  "bijapur": [
+    "MUDDEBIHAL",
+    "DEVAR HIPPARGI",
+    "BASAVANA BAGEVADI",
+    "BABALESHWAR",
+    "BIJAPUR CITY",
+    "NAGATHAN",
+    "INDI",
+    "SINDAGI"
+  ],
+  "gulbarga": [
+    "AFZALPUR",
+    "JEVARGI",
+    "GURMITKAL",
+    "CHITTAPUR",
+    "SEDAM",
+    "GULBARGA RURAL",
+    "GULBARGA DAKSHIN",
+    "GULBARGA UTTAR"
+  ],
+  "raichur": [
+    "SHORAPUR",
+    "SHAHAPUR",
+    "YADGIR",
+    "RAICHUR RURAL",
+    "RAICHUR",
+    "MANVI",
+    "DEVADURGA",
+    "LINGSUGUR"
+  ],
+  "bidar": [
+    "CHINCHOLI",
+    "ALAND",
+    "BASAVAKALYAN",
+    "HUMNABAD",
+    "BIDAR SOUTH",
+    "BIDAR",
+    "BHALKI",
+    "AURAD"
+  ],
+  "koppal": [
+    "SINDHANUR",
+    "MASKI",
+    "KUSHTAGI",
+    "KANAKAGIRI",
+    "GANGAWATI",
+    "YELBURGA",
+    "KOPPAL",
+    "SIRUGUPPA"
+  ],
+  "haveri": [
+    "SHIRAHATTI",
+    "GADAG",
+    "RON",
+    "HANGAL",
+    "HAVERI",
+    "BYADGI",
+    "HIREKERUR",
+    "RANEBENNUR"
+  ],
+  "dharwad": [
+    "NAVALGUND",
+    "KUNDGOL",
+    "DHARWAD",
+    "HUBLI-DHARWAD EAST",
+    "HUBLI-DHARWAD CENTRAL",
+    "HUBLI-DHARWAD WEST",
+    "KALGHATGI",
+    "SHIGGAON"
+  ],
+  "bellary": [
+    "HOOVINA HADAGALI",
+    "HAGARIBOMMANAHALLI",
+    "VIJAYANAGARA",
+    "KAMPLI",
+    "BELLARY RURAL",
+    "BELLARY CITY",
+    "SANDUR",
+    "KUDLIGI"
+  ],
+  "chitradurga": [
+    "MOLAKALMURU",
+    "CHALLAKERE",
+    "CHITRADURGA",
+    "HIRIYUR",
+    "HOSADURGA",
+    "HOLALKERE",
+    "SIRA",
+    "PAVAGADA"
+  ],
+  "davanagere": [
+    "JAGALUR",
+    "HARAPANAHALLI",
+    "HARIHAR",
+    "DAVANAGERE NORTH",
+    "DAVANAGERE SOUTH",
+    "MAYAKONDA",
+    "CHANNAGIRI",
+    "HONNALI"
+  ],
+  "shimoga": [
+    "SHIMOGA RURAL",
+    "BHADRAVATI",
+    "SHIMOGA",
+    "TIRTHAHALLI",
+    "SHIKARIPURA",
+    "SORABA",
+    "SAGAR",
+    "BYNDOOR"
+  ],
+  "udupichikmagalur": [
+    "KUNDAPURA",
+    "UDUPI",
+    "KAPU",
+    "KARKALA",
+    "SRINGERI",
+    "MUDIGERE",
+    "CHIKMAGALUR",
+    "TARIKERE"
+  ],
+  "hassan": [
+    "KADUR",
+    "SHRAVANABELAGOLA",
+    "ARSIKERE",
+    "BELUR",
+    "HASSAN",
+    "HOLENARASIPUR",
+    "ARKALGUD",
+    "SAKLESHPUR"
+  ],
+  "tumkur": [
+    "CHIKNAYAKANHALLI",
+    "TIPTUR",
+    "TURUVEKERE",
+    "TUMKUR CITY",
+    "TUMKUR RURAL",
+    "KORATAGERE",
+    "GUBBI",
+    "MADHUGIRI"
+  ],
+  "bangalorerural": [
+    "KUNIGAL",
+    "RAJARAJESHWARINAGAR",
+    "BANGALORE SOUTH",
+    "ANEKAL",
+    "MAGADI",
+    "RAMANAGARAM",
+    "KANAKAPURA",
+    "CHANNAPATNA"
+  ],
+  "chikkballapur": [
+    "GAURIBIDANUR",
+    "BAGEPALLI",
+    "CHIKKABALLAPUR",
+    "YELAHANKA",
+    "HOSAKOTE",
+    "DEVANAHALLI",
+    "DODDABALLAPUR",
+    "NELAMANGALA"
+  ],
+  "kolar": [
+    "SIDLAGHATTA",
+    "CHINTAMANI",
+    "SRINIVASPUR",
+    "MULBAGAL",
+    "KOLAR GOLD FIELD",
+    "BANGARAPET",
+    "KOLAR",
+    "MALUR"
+  ],
+  "bangalorenorth": [
+    "KRISHNARAJAPURAM",
+    "BYATARAYANAPURA",
+    "YESHWANTPUR",
+    "DASARAHALLI",
+    "MAHALAKSHMI LAYOUT",
+    "MALLESHWARAM",
+    "HEBBAL",
+    "PULAKESHINAGAR"
+  ],
+  "bangalorecentral": [
+    "SARVAGNANAGAR",
+    "C. V. RAMAN NAGAR",
+    "SHIVAJINAGAR",
+    "SHANTI NAGAR",
+    "GANDHI NAGAR",
+    "RAJAJI NAGAR",
+    "CHAMRAJPET",
+    "MAHADEVAPURA"
+  ],
+  "bangaloresouth": [
+    "GOVINDRAJ NAGAR",
+    "VIJAY NAGAR",
+    "CHICKPET",
+    "BASAVANAGUDI",
+    "PADMANABHANAGAR",
+    "B.T.M. LAYOUT",
+    "JAYANAGAR",
+    "BOMMANAHALLI"
+  ],
+  "mandya": [
+    "MALAVALLI",
+    "MADDUR",
+    "MELUKOTE",
+    "MANDYA",
+    "SHRIRANGAPATTANA",
+    "NAGAMANGALA",
+    "KRISHNARAJAPET",
+    "KRISHNARAJANAGARA"
+  ],
+  "dakshinakannada": [
+    "BELTHANGADY",
+    "MOODABIDRI",
+    "MANGALORE CITY NORTH",
+    "MANGALORE CITY SOUTH",
+    "MANGALORE",
+    "BANTVAL",
+    "PUTTUR",
+    "SULLIA"
+  ],
+  "mysore": [
+    "MADIKERI",
+    "VIRAJPET",
+    "PERIYAPATNA",
+    "HUNSUR",
+    "CHAMUNDESHWARI",
+    "KRISHNARAJA",
+    "CHAMARAJA",
+    "NARASIMHARAJA"
+  ],
+  "chamarajanagar": [
+    "HEGGADADEVANKOTE",
+    "NANJANGUD",
+    "VARUNA",
+    "T. NARASIPUR",
+    "HANUR",
+    "KOLLEGAL",
+    "CHAMARAJANAGAR",
+    "GUNDLUPET"
+  ]
+}
