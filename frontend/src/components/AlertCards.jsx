@@ -883,7 +883,8 @@ export const TwitterAlertCard = ({ alert, content, source, onResolve, onAddSourc
     const sentiment = getAlertSentiment(alert, content);
     const stance = getAlertStance(alert, content);
     const isUnreviewed = needsReview(alert) || needsReview(content?.analysis);
-    const intentLabel = alert.threat_details?.intent || analysis.intent || analysis.topic || '';
+    // The issue chip shows the same 15-topic label as Mentions and the brief.
+    const intentLabel = alert.campaign_topic || alert.topic || analysis.topic || '';
     const reasons = alert.threat_details?.reasons || analysis.reasons || analysis.threat_model?.reasons || [];
     const highlights = alert.threat_details?.highlights || analysis.highlights || analysis.threat_model?.highlighted_phrases || [];
     const hasReasons = true;
@@ -1045,9 +1046,12 @@ export const TwitterAlertCard = ({ alert, content, source, onResolve, onAddSourc
                 <div className="p-4 pl-5">
                     {/* Sentiment, stance & viral badges (same row, absolute positioned) */}
                     <div className="absolute left-0 top-2.5 z-10 flex items-center gap-1.5">
+                        {/* One verdict badge: the stance when stored, else sentiment. */}
+                        {!(stance && !stance.inferred) && (
                         <div className={`rounded-r-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow-sm ${sentimentBadgeClass(sentiment)}`}>
                             {sentiment}
                         </div>
+                        )}
                         {stance && !stance.inferred && (
                             <span className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide border ${stance.cls}`}>
                                 <Shield className="h-2.5 w-2.5" />{stance.label}
@@ -1843,7 +1847,7 @@ export const YoutubeAlertCard = ({ alert, content, source, onResolve, onAddSourc
     const sentiment = getAlertSentiment(alert, content);
     const stance = getAlertStance(alert, content);
     const isUnreviewed = needsReview(alert) || needsReview(content?.analysis);
-    const intentLabel = alert.threat_details?.intent || analysis.intent || analysis.topic || '';
+    const intentLabel = alert.campaign_topic || alert.topic || analysis.topic || '';
     const reasons = alert.threat_details?.reasons || analysis.reasons || analysis.threat_model?.reasons || [];
     const highlights = alert.threat_details?.highlights || analysis.highlights || analysis.threat_model?.highlighted_phrases || [];
     const hasReasons = intentLabel || reasons.length > 0 || highlights.length > 0;

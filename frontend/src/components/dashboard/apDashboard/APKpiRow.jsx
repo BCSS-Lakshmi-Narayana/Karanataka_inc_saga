@@ -38,9 +38,10 @@ const APKpiRow = ({ data, loading, compareLabel, fromDate, toDate, district, sen
     const params = [];
     if (fromDate) params.push(`from=${encodeURIComponent(fromDate)}`);
     if (toDate) params.push(`to=${encodeURIComponent(toDate)}`);
-    if (district) params.push(`district=${encodeURIComponent(district)}`);
-    if (platform && platform !== 'all') params.push(`platform=${encodeURIComponent(platform)}`);
-    if (sentiment && sentiment !== 'all') params.push(`sentiment=${encodeURIComponent(sentiment)}`);
+    // Alerts reads `stance` (supportive / neutral / opposing), not
+    // `sentiment` or `district` — those params were silently ignored.
+    const STANCE_FOR = { positive: 'supportive', negative: 'opposing', neutral: 'neutral' };
+    if (sentiment && sentiment !== 'all' && STANCE_FOR[sentiment]) params.push(`stance=${STANCE_FOR[sentiment]}`);
     return params.length > 0 ? `?${params.join('&')}` : '';
   };
 
@@ -57,12 +58,12 @@ const APKpiRow = ({ data, loading, compareLabel, fromDate, toDate, district, sen
     },
     {
       key: 'positiveMentions',
-      title: 'Positive',
+      title: 'Supportive',
       icon: ThumbsUp,
       iconBg: 'bg-emerald-500',
       iconColor: 'text-white',
       format: 'compact',
-      tooltip: 'Total positive sentiment mentions',
+      tooltip: 'Mentions supporting the Congress government (same verdict as the stance badge)',
       onClick: () => navigate(`/grievances${buildQueryParams('positive')}`)
     },
     {
@@ -77,12 +78,12 @@ const APKpiRow = ({ data, loading, compareLabel, fromDate, toDate, district, sen
     },
     {
       key: 'negativeMentions',
-      title: 'Negative',
+      title: 'Opposing',
       icon: ThumbsDown,
       iconBg: 'bg-red-500',
       iconColor: 'text-white',
       format: 'compact',
-      tooltip: 'Total negative sentiment mentions',
+      tooltip: 'Mentions opposing the Congress government (same verdict as the stance badge)',
       onClick: () => navigate(`/grievances${buildQueryParams('negative')}`)
     },
     {

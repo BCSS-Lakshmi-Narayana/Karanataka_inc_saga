@@ -57,23 +57,24 @@ const RISK_FOR_SENTIMENT = {
  * Map a pipeline result onto the NewsArticle schema.
  *
  * Same display contract as Alerts, Mentions and Grievances:
- *   sentiment  = the article's RAW tone (what the text itself says)
- *   risk       = follows that tone: positive → low 15, neutral → low 20,
+ *   sentiment  = the CLIENT-RELATIVE verdict (= target_sentiment, follows
+ *                the stance), so an article never reads "Positive" on one
+ *                surface and "Opposing" on another
+ *   risk       = follows that verdict: positive → low 15, neutral → low 20,
  *                negative → high 75
- *   stance     = who it helps, derived from the target (`political_stance`);
- *                `target_sentiment` keeps the client-relative verdict.
- * So a negative article about Congress shows "negative" + "pro client".
+ *   raw tone   = kept in generic_sentiment only.
  */
 const updateFromAnalysis = (analysisData) => {
     const stance = analysisData.political_stance || analysisData.stance || 'unrelated';
     const rawSentiment = analysisData.generic_sentiment || analysisData.sentiment || 'neutral';
     const targetSentiment = analysisData.target_sentiment || 'neutral';
-    const [riskLevel, riskScore] = RISK_FOR_SENTIMENT[rawSentiment] || RISK_FOR_SENTIMENT.neutral;
+    const [riskLevel, riskScore] = RISK_FOR_SENTIMENT[targetSentiment] || RISK_FOR_SENTIMENT.neutral;
 
     return {
-        sentiment: rawSentiment,
+        sentiment: targetSentiment,
         target_sentiment: targetSentiment,
-        generic_sentiment: rawSentiment,
+        generic_sentiment: targetSentiment,
+        raw_tone: rawSentiment,
         risk_level: riskLevel,
         risk_score: riskScore,
         target_tone: analysisData.target_tone || analysisData.generic_sentiment || 'neutral',

@@ -112,3 +112,6 @@ Blura-Engine/*.env*
 # Generated leader reports — rebuilt by npm run report:mh-leaders
 backend/reports/
 backend/.env.save
+
+# Label-normalisation backups (scraped post data) - never commit
+backups/

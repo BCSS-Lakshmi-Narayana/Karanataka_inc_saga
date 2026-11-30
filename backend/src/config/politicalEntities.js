@@ -662,6 +662,16 @@ const aliasOccursIn = (haystackLower, alias, rawText = null) => {
         haystackLower = haystackLower.replace(blocker, ' ');
         if (!haystackLower.includes(alias)) return false;
     }
+    if (/[^ -]/.test(alias)) {
+        // Indic aliases must START a word: "ಡಿಕೆ" (DK) otherwise matched inside
+        // ಬೇಡಿಕೆ ("demand"). The END is left open on purpose — Kannada and
+        // Hindi attach case suffixes to names (ಶಿವಕುಮಾರ್‌ರವರು).
+        const LETTER = /[\p{L}\p{M}\p{N}]/u;
+        for (let i = haystackLower.indexOf(alias); i >= 0; i = haystackLower.indexOf(alias, i + 1)) {
+            if (i === 0 || !LETTER.test(haystackLower[i - 1])) return true;
+        }
+        return false;
+    }
     if (!isShortAsciiAlias(alias)) return true;
     return new RegExp(`(?:^|[^a-z0-9_])${alias}(?:[^a-z0-9_]|$)`, 'i').test(haystackLower);
 };

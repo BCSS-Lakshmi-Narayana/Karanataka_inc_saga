@@ -1541,17 +1541,19 @@ const Dashboard = () => {
                   <div className="p-1 bg-emerald-500/10 rounded-lg">
                     <Users className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                   </div>
-                  <span className="text-sm font-semibold">Grievances</span>
+                  {/* It counts risk ALERTS (active + resolved), so it says so and
+                      opens Alerts — it was labelled "Grievances" and opened Mentions. */}
+                  <span className="text-sm font-semibold">Risk Alerts</span>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <button type="button" className="text-muted-foreground hover:text-foreground transition-colors">
                         <Info className="h-3.5 w-3.5" />
                       </button>
                     </TooltipTrigger>
-                    <TooltipContent>Posts where people report issues, complaints, or requests for help.</TooltipContent>
+                    <TooltipContent>Risk alerts raised on monitored profiles, active and resolved.</TooltipContent>
                   </Tooltip>
                 </div>
-                <Link to="/grievances" className="text-xs text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                <Link to="/alerts" className="text-xs text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
                   View <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>

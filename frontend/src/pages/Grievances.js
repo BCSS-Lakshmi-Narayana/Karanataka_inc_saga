@@ -2560,7 +2560,7 @@ const Grievances = () => {
                     <span className="text-violet-700 font-medium">Filtered by:</span>
                     {leaderFilter && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 font-semibold text-[11px]">
-                            MLA of {leaderFilter} · tagged / named / seat named
+                            Leader of {leaderFilter} · tagged / named / seat named
                             <button type="button" onClick={() => updateURLParams({ leader: null })} className="ml-0.5 hover:opacity-70">&times;</button>
                         </span>
                     )}
@@ -2575,7 +2575,7 @@ const Grievances = () => {
                             sentimentFilter === 'negative' ? 'bg-red-100 text-red-700' :
                             sentimentFilter === 'positive' ? 'bg-emerald-100 text-emerald-700' :
                             'bg-amber-100 text-amber-700'}`}>
-                            {sentimentFilter === 'negative' ? 'Negative' : sentimentFilter === 'positive' ? 'Positive' : 'Neutral'}
+                            {sentimentFilter === 'negative' ? 'Opposing' : sentimentFilter === 'positive' ? 'Supportive' : 'Neutral'}
                             <button type="button" onClick={() => updateURLParams({ sentiment: null })} className="ml-0.5 hover:opacity-70">&times;</button>
                         </span>
                     )}
@@ -3121,9 +3121,9 @@ const Grievances = () => {
                                             }
                                             const pills = [
                                                 { id: null,        label: 'All',       n: counts.all,      active: 'bg-slate-900 text-white border-slate-900',  idle: 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50',       dot: 'bg-slate-400' },
-                                                { id: 'positive',  label: 'Positive',  n: counts.positive, active: 'bg-emerald-600 text-white border-emerald-600', idle: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100', dot: 'bg-emerald-500' },
+                                                { id: 'positive',  label: 'Supportive', n: counts.positive, active: 'bg-emerald-600 text-white border-emerald-600', idle: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100', dot: 'bg-emerald-500' },
                                                 { id: 'neutral',   label: 'Neutral',   n: counts.neutral,  active: 'bg-slate-500 text-white border-slate-500',     idle: 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100',         dot: 'bg-slate-500' },
-                                                { id: 'negative',  label: 'Negative',  n: counts.negative, active: 'bg-rose-600 text-white border-rose-600',       idle: 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100',             dot: 'bg-rose-500' },
+                                                { id: 'negative',  label: 'Opposing', n: counts.negative, active: 'bg-rose-600 text-white border-rose-600',       idle: 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100',             dot: 'bg-rose-500' },
                                             ];
                                             return (
                                                 <div className="flex items-center justify-between gap-3 flex-wrap px-1">
@@ -3359,8 +3359,8 @@ const Grievances = () => {
                     <div className="flex flex-col sm:flex-row sm:items-center gap-3 shrink-0">
                         <div className="flex gap-2 flex-wrap">
                             {[
-                                { key: 'positive', label: 'Positive', tone: 'bg-emerald-600 text-white border-emerald-600' },
-                                { key: 'negative', label: 'Negative', tone: 'bg-rose-600 text-white border-rose-600' },
+                                { key: 'positive', label: 'Supportive', tone: 'bg-emerald-600 text-white border-emerald-600' },
+                                { key: 'negative', label: 'Opposing', tone: 'bg-rose-600 text-white border-rose-600' },
                                 { key: 'neutral', label: 'Neutral', tone: 'bg-slate-500 text-white border-slate-500' }
                             ].map((tab) => {
                                 const active = sentimentLeadersTab === tab.key;

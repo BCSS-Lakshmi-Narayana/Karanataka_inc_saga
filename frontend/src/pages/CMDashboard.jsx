@@ -106,9 +106,13 @@ const topicIcon = (t) => TOPIC_ICONS[t] || CircleDot;
  *   /alerts               stance · risk · from · to
  *   /public-web-articles  stance · search · category · from · to
  */
+// The LOCAL calendar day (IST for every user of this app) - the destination
+// pages read from/to as local days, so a UTC date shifted the window.
 const ymd = (d) => {
   const t = new Date(d);
-  return Number.isNaN(t.getTime()) ? null : t.toISOString().slice(0, 10);
+  if (Number.isNaN(t.getTime())) return null;
+  const p2 = (v) => String(v).padStart(2, '0');
+  return `${t.getFullYear()}-${p2(t.getMonth() + 1)}-${p2(t.getDate())}`;
 };
 const qs = (obj) => {
   const u = new URLSearchParams();
@@ -124,9 +128,10 @@ const qs = (obj) => {
  */
 const recLink = (link, links) => {
   if (!link) return '#';
-  const { page, topic, stance, district } = link;
-  if (page === 'district' && district) return links.district(district);
-  if (page === 'articles') return links.articles(stance ? { stance } : {});
+  const { page, topic, stance, district, source } = link;
+  if (page === 'external') return link.url;
+  if (page === 'district' && district) return links.district(district, { stance: 'opposing' });
+  if (page === 'articles') return links.articles({ ...(stance ? { stance } : {}), ...(source ? { source } : {}) });
   if (page === 'alerts') return links.alerts(stance ? { stance } : {});
   const extra = {};
   if (topic) extra.topic = topic;
@@ -134,15 +139,21 @@ const recLink = (link, links) => {
   return links.mentions(extra);
 };
 
-const makeLinks = (win) => {
+const makeLinks = (win, scope) => {
   const from = ymd(win?.from);
   const to = ymd(win?.to);
+  // The brief is scoped to the CM and his seat; every destination applies the
+  // SAME matcher for `leader=<seat>`, so a figure and its list are one set.
+  const leader = scope?.kind === 'cm' ? scope.seat : undefined;
   return {
-    mentions: (extra = {}) => `/grievances${qs({ from, to, ...extra })}`,
-    articles: (extra = {}) => `/public-web-articles${qs({ from, to, ...extra })}`,
-    alerts: (extra = {}) => `/alerts${qs({ from, to, ...extra })}`,
-    // A district figure combines news and social; only Geo Intel shows both.
-    district: (name) => `/geographic-intelligence/${encodeURIComponent(name)}`,
+    mentions: (extra = {}) => `/grievances${qs({ from, to, leader, ...extra })}`,
+    articles: (extra = {}) => `/public-web-articles${qs({ from, to, leader, ...extra })}`,
+    alerts: (extra = {}) => `/alerts${qs({ from, to, leader, ...extra })}`,
+    // In CM scope a district row counts the CM's mentions there, so it opens
+    // those mentions; Geo Intel is statewide and would show other numbers.
+    district: (name, extra = {}) => (leader
+      ? `/grievances${qs({ from, to, leader, location: name, ...extra })}`
+      : `/geographic-intelligence/${encodeURIComponent(name)}`),
   };
 };
 
@@ -672,7 +683,7 @@ export default function CMDashboard() {
     + (data?.by_source?.alerts?.total || 0);
   // Built from the window the API reported, so a drill-down always lands on
   // exactly the period this page measured.
-  const links = useMemo(() => makeLinks(data?.window), [data]);
+  const links = useMemo(() => makeLinks(data?.window, data?.scope), [data]);
 
   // The donut stays on social mentions only: an article's tone and a public
   // post's stance are different measurements, and the issue tracker below is
@@ -702,9 +713,12 @@ export default function CMDashboard() {
   );
 
   const topLocations = useMemo(() => {
-    const list = data?.districts || [];
-    return [...list].sort((a, b) => (b.news + b.social) - (a.news + a.social)).slice(0, 6)
-      .map((d) => ({ ...d, mentions: d.news + d.social }));
+    // Mentions only: the row links to the Mentions list for that district,
+    // so the number and the adverse share are computed from what it opens.
+    const list = (data?.districts || []).filter((d) => d.social > 0);
+    return [...list].sort((a, b) => b.social - a.social).slice(0, 6)
+      .map((d) => ({ ...d, mentions: d.social,
+        pressure: d.social_scored ? Math.round((d.social_anti / d.social_scored) * 100) : 0 }));
   }, [data]);
   const maxLocation = topLocations[0]?.mentions || 1;
 
@@ -764,8 +778,13 @@ export default function CMDashboard() {
             <p className="text-[12.5px] text-slate-500 mt-0.5">
               {/* From the API, not the build-time brand: the same deployment
                   serves two clients and the state differs per login. */}
-              Public pulse, press coverage and open issues across{' '}
-              {data?.profile?.state || BRAND.stateName}
+              {data?.scope?.kind === 'cm'
+                ? <>Every figure covers posts, articles and alerts that name Chief Minister{' '}
+                    <span className="font-semibold text-slate-700">{data.scope.leader}</span> or his constituency{' '}
+                    <span className="font-semibold text-slate-700">{data.scope.seat}</span>.
+                    Every link opens exactly those rows.</>
+                : <>Public pulse, press coverage and open issues across{' '}
+                    {data?.profile?.state || BRAND.stateName}</>}
             </p>
           </div>
           <div className="flex items-center gap-2.5">
@@ -778,34 +797,9 @@ export default function CMDashboard() {
                 </button>
               ))}
             </div>
-            {/* Leader focus. Offers every leader on the roster, including
-                any with no mentions this window — a quiet leader is exactly
-                the one someone wants to check, and the brief reports the
-                nil return rather than showing an empty page. */}
-            {(leaderOptions || []).length > 0 && (
-              <select value={leader} onChange={(e) => setLeader(e.target.value)}
-                className="px-3 py-2 bg-white rounded-lg border border-slate-200 text-[12.5px] font-medium text-slate-700 max-w-[220px]">
-                <option value="">All leaders</option>
-                {leaderOptions.map((l) => (
-                  <option key={l.name} value={l.name}>
-                    {l.name}{l.mentions ? ` · ${l.mentions}` : ' · 0'}
-                  </option>
-                ))}
-              </select>
-            )}
-
-            {/* Handle focus. The list is whatever actually posted in this
-                window, so it never offers an account with nothing to show. */}
-            {(data?.available_handles || []).length > 0 && (
-              <select value={handle} onChange={(e) => setHandle(e.target.value)}
-                className="px-3 py-2 bg-white rounded-lg border border-slate-200 text-[12.5px] font-medium text-slate-700 max-w-[200px]">
-                <option value="">All handles</option>
-                {(data.available_handles || []).filter((h) => h.count >= 2).slice(0, 50).map((h) => (
-                  <option key={h.handle} value={h.handle}>@{h.handle} · {h.count}</option>
-                ))}
-              </select>
-            )}
-
+            {/* No leader / handle picker on this page: it is the CM's brief,
+                and a picker changed every figure without changing where the
+                evidence links led. Per-leader reports remain in Export. */}
             {/* window.print() printed the SCREEN — current scroll position,
                 sidebar and all, for whichever window happened to be loaded.
                 This asks for the window you want and builds a document. */}
@@ -988,7 +982,7 @@ export default function CMDashboard() {
                 </h3>
                 <div className="flex items-center gap-4">
                   <span className="text-[11.5px] text-slate-400 hidden sm:inline">Open an issue to see its trend</span>
-                  <ViewAll to="/grievances" />
+                  <ViewAll to={links.mentions()} />
                 </div>
               </header>
               {tracking.map((t) => (
@@ -1009,7 +1003,7 @@ export default function CMDashboard() {
             <Card Icon={PieIcon} title="Balance of opinion">
               <Donut data={sentimentData} total={mentionsDecisive} totalLabel="Took a side" size={140} />
             </Card>
-            <Card Icon={Siren} title="Alerts" action={<ViewAll to="/alerts" />}>
+            <Card Icon={Siren} title="Alerts" action={<ViewAll to={links.alerts()} />}>
               {/* Only figures the Alerts page can actually filter to, so every
                   tile opens exactly the rows it counted. That page filters on
                   `stance` and `risk`; it has no filter for legal sections,
@@ -1076,7 +1070,7 @@ export default function CMDashboard() {
             <Donut data={voiceData} totalLabel="Mentions collected" size={140} />
             <p className="mt-3 text-[11.5px] text-slate-500 flex items-start gap-1.5">
               <Info className="h-3.5 w-3.5 text-slate-300 shrink-0 mt-px" />
-              Only the public group feeds the sentiment figures.
+              Every group counts toward the figures, so each one matches the list it links to.
             </p>
           </Card>
         </div>
@@ -1139,7 +1133,13 @@ export default function CMDashboard() {
                       )}
                     </div>
 
-                    {d.link && (
+                    {d.link && d.link.page === 'external' && (
+                      <a href={d.link.url} target="_blank" rel="noopener noreferrer"
+                        className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] font-medium text-indigo-600 hover:underline">
+                        Open the fastest post <ChevronRight className="h-3 w-3" />
+                      </a>
+                    )}
+                    {d.link && d.link.page !== 'external' && (
                       <Link to={recLink(d.link, links)}
                         className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] font-medium text-indigo-600 hover:underline">
                         See the evidence <ChevronRight className="h-3 w-3" />
@@ -1154,7 +1154,7 @@ export default function CMDashboard() {
             </ul>
           </Card>
 
-          <Card Icon={MapPin} title="Top Locations" className="xl:col-span-4" action={<ViewAll to="/geographic-intelligence" />}>
+          <Card Icon={MapPin} title="Top Locations" className="xl:col-span-4">
             <table className="w-full">
               <thead>
                 <tr className="text-[10.5px] text-slate-400">
@@ -1205,7 +1205,7 @@ export default function CMDashboard() {
                 <MessageSquare className="h-4 w-4 text-slate-400" />
                 Recent Mentions
               </h3>
-              <ViewAll to="/grievances" />
+              <ViewAll to={links.mentions()} />
             </header>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[840px]">
@@ -1275,7 +1275,7 @@ export default function CMDashboard() {
           </div>
 
           <Card Icon={Newspaper} title="Media Stance" className="xl:col-span-4"
-            action={<ViewAll to="/public-web-articles" />}>
+            action={<ViewAll to={links.articles()} />}>
             {/* Outlets ranked by how they are covering us, most hostile first.
                 Each row opens that outlet's opposing articles. */}
             <ul className="space-y-2.5">

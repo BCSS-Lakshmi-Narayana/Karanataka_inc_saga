@@ -72,12 +72,16 @@ const REGION_SEATS = new Set(['bastar']);
 const SEAT_SUFFIXES = ['vidhan sabha', 'vidhansabha', 'constituency', 'assembly', 'विधानसभा', 'विधान सभा', 'क्षेत्र'];
 
 const WORD_CH = /[\p{L}\p{M}\p{N}]/u;
+// A seat name followed by "road" is a street, not the constituency:
+// Bengaluru has Kanakapura Road, Mysore Road, Tumkur Road, Magadi Road...
+const STREET_AFTER = /^\s*(road|rd|main road|ರಸ್ತೆ|ರೋಡ್)/;
 const occurs = (hay, needle) => {
     let i = hay.indexOf(needle);
     while (i >= 0) {
         const b = hay[i - 1];
         const a = hay[i + needle.length];
-        if ((b === undefined || !WORD_CH.test(b)) && (a === undefined || !WORD_CH.test(a))) return true;
+        if ((b === undefined || !WORD_CH.test(b)) && (a === undefined || !WORD_CH.test(a))
+            && !STREET_AFTER.test(hay.slice(i + needle.length, i + needle.length + 12))) return true;
         i = hay.indexOf(needle, i + 1);
     }
     return false;
@@ -184,6 +188,7 @@ const computeLeaderMentionStats = async (GrievanceModel, match) => {
     const cursor = GrievanceModel.find(match)
         .select('content.text content.full_text content.translated_text posted_by.handle analysis.sentiment analysis.target_entity analysis.target_entity_canonical analysis.target_tone complaint.priority')
         .lean()
+        .batchSize(1000)
         .cursor();
     for await (const post of cursor) {
         const hits = candidatesInPost(post);
@@ -212,19 +217,42 @@ const computeLeaderMentionStats = async (GrievanceModel, match) => {
 // scored posts (no date bound) so each caller adds its own window on top.
 // Same association as the leaderboard, so the detail page shows exactly the
 // posts behind the leaderboard's count. Rebuilt at most every 90 s.
-const EVIDENCE_TTL_MS = 90 * 1000;
-const evidence = { grievance: { at: 0, map: null, building: null }, alert: { at: 0, map: null, building: null } };
+const EVIDENCE_TTL_MS = 5 * 60 * 1000;
+const evidence = {
+    grievance: { at: 0, map: null, building: null },
+    alert: { at: 0, map: null, building: null },
+    article: { at: 0, map: null, building: null },
+};
 
+/**
+ * Stale-while-revalidate. Building an index reads every post over the network
+ * (minutes against the remote DB), and the CM brief needs all three, so a
+ * blocking rebuild every 90 s made the brief hang. An expired index is served
+ * at once and rebuilt in the background; only the very first call waits.
+ */
 const cached = async (slot, build) => {
     const e = evidence[slot];
-    if (e.map && Date.now() - e.at < EVIDENCE_TTL_MS) return e.map;
-    if (!e.building) {
+    const fresh = e.map && Date.now() - e.at < EVIDENCE_TTL_MS;
+    if (!fresh && !e.building) {
         e.building = build()
             .then((map) => { e.map = map; e.at = Date.now(); return map; })
+            .catch((err) => { console.error(`[leaderMention] ${slot} index build failed:`, err.message); return e.map; })
             .finally(() => { e.building = null; });
     }
-    return e.building;
+    return e.map || e.building;
 };
+
+/** Build all three indexes once at startup so the first brief does not wait. */
+const warmEvidenceIndexes = () => Promise.all([
+    cached('grievance', buildGrievanceIndex), cached('alert', buildAlertIndex), cached('article', buildArticleIndex),
+]).catch(() => {});
+
+/**
+ * `leader_scope_exclude: [seatKey]` on a record is a reviewer's verdict that
+ * the text match is spurious (another Shivakumar, another state's CM) — the
+ * record then drops out of that leader's scope on EVERY page at once.
+ */
+const excluded = (doc, seat) => Array.isArray(doc?.leader_scope_exclude) && doc.leader_scope_exclude.includes(seat);
 
 const addHit = (map, seat, id) => {
     if (!map.has(seat)) map.set(seat, []);
@@ -236,11 +264,12 @@ const buildGrievanceIndex = async () => {
     const { grievanceGate, applyGate } = require('../config/displayGate');
     const map = new Map();
     const cursor = Grievance.find(applyGate({ is_active: true }, grievanceGate()))
-        .select('_id content.text content.full_text content.translated_text posted_by.handle')
+        .select('_id content.text content.full_text content.translated_text posted_by.handle leader_scope_exclude')
         .lean()
+        .batchSize(1000)
         .cursor();
     for await (const post of cursor) {
-        for (const seat of candidatesInPost(post).keys()) addHit(map, seat, post._id);
+        for (const seat of candidatesInPost(post).keys()) if (!excluded(post, seat)) addHit(map, seat, post._id);
     }
     return map;
 };
@@ -250,7 +279,7 @@ const buildAlertIndex = async () => {
     const Content = require('../models/Content');
     const { alertGate, applyGate } = require('../config/displayGate');
     const alerts = await Alert.find(applyGate({}, await alertGate()))
-        .select('id content_id author_handle')
+        .select('id content_id author_handle leader_scope_exclude')
         .lean();
     const contentIds = [...new Set(alerts.map((a) => a.content_id).filter(Boolean))];
     const texts = new Map();
@@ -265,7 +294,27 @@ const buildAlertIndex = async () => {
         const c = texts.get(a.content_id);
         if (!c) continue;
         const post = { content: { text: c.text, translated_text: c.translated_text }, posted_by: { handle: a.author_handle } };
-        for (const seat of candidatesInPost(post).keys()) addHit(map, seat, a.id);
+        for (const seat of candidatesInPost(post).keys()) if (!excluded(a, seat)) addHit(map, seat, a.id);
+    }
+    return map;
+};
+
+/**
+ * Web articles, matched on headline + summary (both languages) with the SAME
+ * matcher as posts — so "articles about the CM" on the brief and on the Web
+ * Articles page are one set, not two definitions that drift.
+ */
+const buildArticleIndex = async () => {
+    const NewsArticle = require('../models/NewsArticle');
+    const map = new Map();
+    const cursor = NewsArticle.find({})
+        .select('_id title title_english summary summary_english leader_scope_exclude')
+        .lean()
+        .batchSize(1000)
+        .cursor();
+    for await (const a of cursor) {
+        const text = [a.title, a.title_english, a.summary, a.summary_english].filter(Boolean).join(' | ');
+        for (const seat of candidatesInPost({ content: { text } }).keys()) if (!excluded(a, seat)) addHit(map, seat, a._id);
     }
     return map;
 };
@@ -278,4 +327,8 @@ const getGrievanceEvidenceIds = async (constituency) =>
 const getAlertEvidenceIds = async (constituency) =>
     (await cached('alert', buildAlertIndex)).get(normalizeConstituencyKey(constituency)) || [];
 
-module.exports = { computeLeaderMentionStats, candidatesInPost, getGrievanceEvidenceIds, getAlertEvidenceIds, toneTowardLeader, ENTITY_KEY_BY_SEAT };
+/** NewsArticle `_id`s evidencing the candidate of `constituency`. */
+const getArticleEvidenceIds = async (constituency) =>
+    (await cached('article', buildArticleIndex)).get(normalizeConstituencyKey(constituency)) || [];
+
+module.exports = { computeLeaderMentionStats, candidatesInPost, getGrievanceEvidenceIds, getAlertEvidenceIds, getArticleEvidenceIds, warmEvidenceIndexes, toneTowardLeader, ENTITY_KEY_BY_SEAT };

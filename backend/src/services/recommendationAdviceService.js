@@ -58,8 +58,12 @@ const MAX_TOKENS = num('CM_ADVICE_MAX_TOKENS', 160);
 /** Reject a reply that is obviously not one instruction. */
 const MIN_CHARS = num('CM_ADVICE_MIN_CHARS', 15);
 const MAX_CHARS = num('CM_ADVICE_MAX_CHARS', 400);
-/** Set CM_ADVICE_ENABLED=false to fall back to the written templates entirely. */
-const ENABLED = String(process.env.CM_ADVICE_ENABLED ?? 'true').toLowerCase() !== 'false';
+/**
+ * OFF unless CM_ADVICE_ENABLED=true. The model wrote advice such as "Order
+ * investigation into delimitation bill criticism" in front of a client; the
+ * written templates are vetted, so they are the default.
+ */
+const ENABLED = String(process.env.CM_ADVICE_ENABLED ?? 'false').toLowerCase() === 'true';
 /** Consecutive failures before generation is skipped, and for how long. */
 const BREAKER_AFTER = num('CM_ADVICE_BREAKER_AFTER', 2);
 const BREAKER_MINUTES = num('CM_ADVICE_BREAKER_MINUTES', 10);

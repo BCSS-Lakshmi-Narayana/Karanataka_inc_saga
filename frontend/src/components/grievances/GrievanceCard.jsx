@@ -246,12 +246,10 @@ const TOPIC_STYLES = {
 };
 
 const GrievanceTopicBadge = ({ analysis }) => {
-    const rawTopic = analysis?.grievance_type;
-    if (!rawTopic || rawTopic === 'Normal') return null;
-    const normalized = String(rawTopic).trim().toLowerCase();
-    const displayTopic = (normalized === 'government praise' || normalized === 'govt praise' || normalized === 'general praise')
-        ? 'General Complaint'
-        : rawTopic;
+    // The ONE issue label every page shows (analysis.topic, 15-topic taxonomy).
+    const rawTopic = analysis?.topic || analysis?.grievance_type;
+    if (!rawTopic || rawTopic === 'Normal' || rawTopic === 'None') return null;
+    const displayTopic = rawTopic;
     const style = TOPIC_STYLES[displayTopic] || TOPIC_STYLES[rawTopic] || 'bg-teal-50 text-teal-700 ring-teal-200';
     return (
         <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded ring-1 ${style}`}>
@@ -1348,9 +1346,13 @@ export const GrievanceCard = ({ grievance, onAction, getProxiedMediaUrl, downloa
             <div className="bg-slate-50/80 border-t border-slate-100 px-4 py-1.5 flex items-center justify-between text-[11px] text-slate-400">
                 <div className="flex items-center gap-2 flex-wrap">
                     <PlatformBadge platform={platform} />
-                    <SentimentBadge analysis={grievance.analysis} />
-                    {/* Stance sits next to sentiment here, the same pairing Alerts use. */}
-                    <StanceBadge grievance={grievance} />
+                    {/* ONE verdict badge. Sentiment is stored as the stance's
+                        tone, so showing both said the same thing twice in two
+                        vocabularies; the sentiment badge is only the fallback
+                        for a post with no stored stance. */}
+                    {(() => { const st = getGrievanceStance(grievance); return st && !st.inferred
+                        ? <StanceBadge grievance={grievance} />
+                        : <SentimentBadge analysis={grievance.analysis} />; })()}
                     <GrievanceTopicBadge analysis={grievance.analysis} />
                     <LocationBadge location={grievance.detected_location} />
                     <span>Detected {timeAgo(grievance.detected_date || grievance.created_at)} ago</span>

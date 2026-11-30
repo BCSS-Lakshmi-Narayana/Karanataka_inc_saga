@@ -59,7 +59,12 @@ export const RssNewsCard = ({ article, canManage = false, onDelete, onSentimentC
   const showOriginal = article.is_translated && article.title && article.title_english && article.title !== article.title_english;
   const displaySummary = article.content || article.summary_english || article.summary;
 
-  const catConfig = CATEGORY_CONFIG[article.category] || CATEGORY_CONFIG.general;
+  // The issue chip shows the SAME 15-topic label Mentions, Alerts and the
+  // brief use (campaign_topic); the coarse engine category is only a fallback
+  // for an article the analyser has not reached.
+  const catConfig = article.campaign_topic
+    ? { label: article.campaign_topic, color: 'bg-teal-50 text-teal-700 border-teal-200 ring-1 ring-teal-100' }
+    : (CATEGORY_CONFIG[article.category] || CATEGORY_CONFIG.general);
   const sentKey = String(article.sentiment || '').toLowerCase();
   
   let sentConfigKey = 'unknown';
@@ -130,7 +135,8 @@ export const RssNewsCard = ({ article, canManage = false, onDelete, onSentimentC
           {/* Header row: badges and actions */}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div className="flex flex-wrap gap-1.5 items-center">
-              {sentConfigKey !== 'unknown' && (
+              {/* One verdict badge: the stance when stored, else sentiment. */}
+              {sentConfigKey !== 'unknown' && !(stance && !stance.inferred) && (
                 <span className={cn(
                   "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border inline-flex items-center gap-1",
                   sentConfig.color

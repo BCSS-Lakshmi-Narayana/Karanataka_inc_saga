@@ -507,14 +507,15 @@ const analyzeContent = async (text, options = {}) => {
     // "Positive". So target_sentiment is the single source of truth for both
     // risk_level and risk_score here; we no longer let Pass A's risk survive
     // in either direction.
-    // ── Sentiment is the post's RAW tone; risk follows it; stance is separate ──
-    //   sentiment  = generic_sentiment from Stage 3 (the content's own tone)
+    // ── ONE sentiment per post: the client-relative one ──────────────────
+    //   sentiment  = target_sentiment (follows the stance: pro → positive,
+    //                anti → negative, neutral → neutral)
     //   risk       = positive → low 15, neutral → low 20, negative → high 75
-    //   stance     = derived from the TARGET by the stance engine (pro/anti client)
-    // So "BJP looted Karnataka" is sentiment negative, risk high, stance pro client.
-    // Pass A's sentiment is client-relative, so it is never used as the tone;
-    // when Stage 3 gives no tone, neutral is the honest answer.
-    const finalSentiment = political.generic_sentiment || 'neutral';
+    //   raw tone   = kept in generic_sentiment only, never shown as "sentiment"
+    // A post read as "Positive" on one page and "Opposing" on another was the
+    // single most visible inconsistency in the app, so every surface now reads
+    // one verdict. "BJP looted Karnataka" is positive (for us), low risk.
+    const finalSentiment = political.target_sentiment || 'neutral';
     switch (finalSentiment) {
         case 'negative':
             finalRiskLevel = 'high';
@@ -531,9 +532,12 @@ const analyzeContent = async (text, options = {}) => {
             finalRiskScore = 20;
             break;
     }
-    log(`Raw sentiment=${finalSentiment} → risk ${finalRiskLevel} (${finalRiskScore}); stance=${political.stance} (client-relative ${political.target_sentiment})`);
+    log(`Sentiment=${finalSentiment} (stance ${political.stance}) → risk ${finalRiskLevel} (${finalRiskScore}); raw tone ${political.generic_sentiment}`);
 
+    // generic_sentiment is read FIRST by several surfaces, so it carries the
+    // same single verdict; the model's raw tone survives only as raw_tone.
     const finalGenericSentiment = finalSentiment;
+    const rawTone = political.generic_sentiment || 'neutral';
     // The quality gate compares CLIENT-relative verdicts (Pass A vs Stage 4).
     const quality = buildQualityGate({ llmResult, political, finalSentiment: political.target_sentiment || 'neutral' });
     const currentCategory = llmResult.category;
@@ -548,7 +552,11 @@ const analyzeContent = async (text, options = {}) => {
       concerned_department: llmResult.concerned_department || 'General Administration',
       primary_intent: currentCategory,
       category: currentCategory,
-      grievance_type: llmResult.grievance_type || 'Normal',
+      // ONE issue label: the 15-topic taxonomy, so every page shows the
+      // same issue for a post (falls back to the coarse type only when the
+      // model gave no topic).
+      grievance_type: llmResult.campaign_topic || llmResult.grievance_type || 'Normal',
+      raw_tone: rawTone,
       grievance_topic_reasoning: llmResult.grievance_reasoning || '',
       // The 16-value CAMPAIGN taxonomy, deliberately distinct from grievance_type
       // above — see services/campaignTaxonomy.js. This is the field AI Campaigns
@@ -620,7 +628,8 @@ const analyzeContent = async (text, options = {}) => {
       // Structure for ReasonModal
       llm_analysis: {
         category: currentCategory,
-        grievance_type: llmResult.grievance_type || 'Normal',
+        grievance_type: llmResult.campaign_topic || llmResult.grievance_type || 'Normal',
+        raw_tone: rawTone,
         grievance_reasoning: llmResult.grievance_reasoning || '',
         intent: currentCategory,
         sentiment: finalSentiment,

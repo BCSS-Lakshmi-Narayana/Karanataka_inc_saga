@@ -1663,7 +1663,7 @@ const Alerts = () => {
 
             {leaderSeat && (
               <span className="inline-flex items-center gap-1 px-2 h-9 rounded-md bg-violet-100 text-violet-800 font-semibold text-[11px]">
-                MLA of {leaderSeat}
+                Leader of {leaderSeat}
                 <button type="button" onClick={() => setLeaderSeat('')} className="ml-0.5 hover:opacity-70">&times;</button>
               </span>
             )}

@@ -1893,7 +1893,7 @@ const updateAlertAnalysisOverride = async (req, res) => {
     // the risk follows the sentiment.
     const keepGrade = sentiment === 'negative' && ['medium', 'high', 'critical'].includes(alert.risk_level);
     const level = rawLevel || (sentiment ? (keepGrade ? alert.risk_level : SENTIMENT_TO_RISK[sentiment]) : null);
-    const currentTone = canonicalSentiment(String(alert.llm_analysis?.generic_sentiment || alert.llm_analysis?.sentiment || '').toLowerCase());
+    const currentTone = canonicalSentiment(String(alert.llm_analysis?.target_sentiment || alert.llm_analysis?.sentiment || '').toLowerCase());
     const derivedSentiment = sentiment || (rawLevel ? riskToSentiment(rawLevel, currentTone) : null);
     // An explicit risk edit keeps its own band score; otherwise the score
     // follows the sentiment (same bands as analysisService).
@@ -1906,9 +1906,13 @@ const updateAlertAnalysisOverride = async (req, res) => {
       alertSet['llm_analysis.score'] = score;
     }
     if (derivedSentiment) {
-      // Raw sentiment only; the stance (pro/anti client) is left as analysed.
+      // One verdict per alert: the correction moves the stance with it, so
+      // the sentiment chip and the stance badge can never disagree.
+      const editStance = { positive: 'pro_target', negative: 'anti_target', neutral: 'neutral' }[derivedSentiment];
       alertSet['llm_analysis.sentiment'] = derivedSentiment;
-      alertSet['llm_analysis.generic_sentiment'] = derivedSentiment;
+      alertSet['llm_analysis.target_sentiment'] = derivedSentiment;
+      alertSet['llm_analysis.bsk_sentiment'] = derivedSentiment;
+      if (editStance) { alertSet['llm_analysis.stance'] = editStance; alertSet['llm_analysis.political_stance'] = editStance; }
       // Mark the record as human-corrected so a later re-analysis and any
       // review queue can tell an operator verdict from a model verdict.
       alertSet['llm_analysis.manual_override'] = true;
@@ -1938,7 +1942,10 @@ const updateAlertAnalysisOverride = async (req, res) => {
     if (derivedSentiment) {
       analysisSet.sentiment = derivedSentiment;
       analysisSet['llm_analysis.sentiment'] = derivedSentiment;
-      analysisSet['llm_analysis.generic_sentiment'] = derivedSentiment;
+      analysisSet['llm_analysis.target_sentiment'] = derivedSentiment;
+      analysisSet['llm_analysis.bsk_sentiment'] = derivedSentiment;
+      const anStance = { positive: 'pro_target', negative: 'anti_target', neutral: 'neutral' }[derivedSentiment];
+      if (anStance) { analysisSet['llm_analysis.stance'] = anStance; analysisSet['llm_analysis.political_stance'] = anStance; }
       analysisSet['llm_analysis.manual_override'] = true;
     }
 

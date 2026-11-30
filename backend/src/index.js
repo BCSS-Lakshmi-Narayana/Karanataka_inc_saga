@@ -815,6 +815,10 @@ const startServer = async () => {
   // read-through, so a cold miss costs one slower request; it is never a
   // correctness issue. Serving immediately and warming in the background turns
   // a multi-minute outage per restart into about a second.
+  // Warm the leader/constituency evidence indexes in the background: the CM
+  // brief and every leader= filter read them, and a cold build takes minutes.
+  require('./services/leaderMentionService').warmEvidenceIndexes();
+
   app.listen(PORT, () => {
     console.log(`╔══════════════════════════════════════════════════════════╗`);
     console.log(`║  ${`${require('./config/deployment').APP_NAME} · ${require('./config/deployment').STATE_NAME} · ${require('./config/politicalData').OUR_PARTY.name}`.padEnd(56)}║`);

@@ -2613,7 +2613,7 @@ const updateGrievanceRiskLevel = async (req, res) => {
         const SENTIMENT_TO_BENEFICIARY = { negative: 'opposition', positive: 'ours', neutral: 'none' };
         // Risk → sentiment when only the risk is edited: medium/high/critical
         // are negative; low keeps a positive or neutral tone, else neutral.
-        const currentTone = String(grievance.analysis?.generic_sentiment || grievance.analysis?.sentiment || '').toLowerCase().replace('moderate', 'neutral');
+        const currentTone = String(grievance.analysis?.target_sentiment || grievance.analysis?.sentiment || '').toLowerCase().replace('moderate', 'neutral');
         const riskToSentiment = (level) => ((level === 'medium' || level === 'high' || level === 'critical') ? 'negative'
             : (currentTone === 'positive' || currentTone === 'neutral' ? currentTone : 'neutral'));
 

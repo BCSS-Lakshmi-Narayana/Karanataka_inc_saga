@@ -174,7 +174,14 @@ const getCMBrief = async (req, res) => {
     } else {
         days = Math.min(90, Math.max(1, parseInt(req.query.days, 10) || 30));
         to = now;
-        from = new Date(now - days * 86400000);
+        // Snap to the start of that day in INDIA time: the evidence links carry
+        // a date (from=YYYY-MM-DD) and Mentions / Alerts / Web Articles read it
+        // as an IST calendar day, so a mid-day or UTC start made every list a
+        // few hours wider than the figure that linked to it.
+        const IST_MS = 330 * 60000;
+        const d0 = new Date(now.getTime() - days * 86400000 + IST_MS);
+        d0.setUTCHours(0, 0, 0, 0);
+        from = new Date(d0.getTime() - IST_MS);
     }
     const prevFrom = new Date(from.getTime() - (to.getTime() - from.getTime()));
 
@@ -212,20 +219,25 @@ const getCMBrief = async (req, res) => {
         } }
       ).toArray(),
       scopedCollection(db, 'newsarticles').find(
-        { published_date: { $gte: prevFrom, $lte: to } },
+        // Same base filter as GET /api/news, or a brief count can never equal
+        // the list it links to: excluded domains and unscored rows are hidden
+        // there, so they are not counted here.
+        { published_date: { $gte: prevFrom, $lte: to },
+          source_domain: { $nin: ['indianexpress.com', 'news.google.com'] },
+          pipeline_analyzed_at: { $ne: null } },
         { projection: {
           published_date: 1, sentiment: 1, category: 1, language: 1,
           // The client-relative verdict. `sentiment` above is RAW tone and
           // defaults to 'neutral', so it cannot be used for stance.
           political_stance: 1, target_sentiment: 1, pipeline_analyzed_at: 1,
-          source_name: 1, title: 1, title_english: 1, source_url: 1,
+          source_name: 1, title: 1, title_english: 1, source_url: 1, campaign_topic: 1,
           'detected_location.district': 1,
         } }
       ).toArray(),
       scopedCollection(db, 'alerts').find(
         { created_at: { $gte: from, $lte: to } },
         { projection: {
-          created_at: 1, alert_type: 1, risk_level: 1, status: 1, title: 1,
+          id: 1, created_at: 1, alert_type: 1, risk_level: 1, status: 1, title: 1,
           'threat_details.intent': 1, legal_sections: 1, violated_policies: 1,
           // Needed to split `neutral` out of `low` — see ALERT_NEUTRAL below.
           'llm_analysis.target_sentiment': 1, 'llm_analysis.bsk_sentiment': 1,
@@ -236,7 +248,7 @@ const getCMBrief = async (req, res) => {
       ).toArray(),
     ]);
 
-    let curM = []; const prevM = [];
+    let curM = []; let prevM = [];
     for (const d of mentions) {
       // classifyVoice resolves against the HOST registry; a vertical with its
       // own profile falls back to its own handles, or everything there reads
@@ -251,7 +263,7 @@ const getCMBrief = async (req, res) => {
       if (t >= from && t <= to) curM.push(d); else if (t < from) prevM.push(d);
     }
     let curN = articles.filter((a) => new Date(a.published_date) >= from && new Date(a.published_date) <= to);
-    const prevN = articles.filter((a) => new Date(a.published_date) < from);
+    let prevN = articles.filter((a) => new Date(a.published_date) < from);
 
     // Shared by the leader focus below and the per-leader tally further
     // down — one definition, so the two cannot drift apart.
@@ -344,6 +356,37 @@ const getCMBrief = async (req, res) => {
     curM = focusM; curN = focusN;
 
     /**
+     * ── CM SCOPE (the page's default) ─────────────────────────────────────
+     *
+     * The Intelligence Brief is the Chief Minister's: it covers posts that
+     * name him (handle, name or alias) or his constituency — nothing else.
+     * Statewide chatter (a Delhi press conference that tags "Congress") used
+     * to fill its cards, and "See the evidence" then opened posts that had
+     * nothing to do with him.
+     *
+     * The set is exactly leaderMentionService's evidence for the CM's seat —
+     * the matcher Mentions, Alerts and Web Articles apply for `leader=<seat>`
+     * — so every figure here and the list its link opens are the same rows.
+     * `?scope=state` keeps the old statewide view for exports.
+     */
+    const cmSeat = (CABINET_MINISTERS.find((m) => /chief minister/i.test(m.role || '')) || {}).constituency || null;
+    const cmName = OUR_PARTY?.chief || null;
+    const cmScoped = !leaderFilter && !handleFilter && !vProfile && cmSeat
+      && String(req.query.scope || '').toLowerCase() !== 'state';
+    if (cmScoped) {
+      const lm = require('../services/leaderMentionService');
+      const [gIds, aIds, nIds] = await Promise.all([
+        lm.getGrievanceEvidenceIds(cmSeat), lm.getAlertEvidenceIds(cmSeat), lm.getArticleEvidenceIds(cmSeat),
+      ]);
+      const g = new Set(gIds.map(String)); const n = new Set(nIds.map(String)); const al = new Set(aIds.map(String));
+      curM = curM.filter((d) => g.has(String(d._id)));
+      prevM = prevM.filter((d) => g.has(String(d._id)));
+      curN = curN.filter((a) => n.has(String(a._id)));
+      prevN = prevN.filter((a) => n.has(String(a._id)));
+      alerts = alerts.filter((a) => al.has(String(a.id)));
+    }
+
+    /**
      * Alerts follow the focus too.
      *
      * They are fetched separately from mentions and articles, so the filter
@@ -389,8 +432,14 @@ const getCMBrief = async (req, res) => {
 
     const voice = { owned: 0, news: 0, opposition: 0, organic: 0 };
     for (const d of curM) voice[d._voice] += 1;
-    const organic = curM.filter((d) => d._voice === 'organic');
-    const prevOrganic = prevM.filter((d) => d._voice === 'organic');
+    /**
+     * Every voice counts toward the figures. Counting only "public" accounts
+     * made every card disagree with the list it links to (the brief said 154
+     * opposing, the Mentions page opened 182), because no list page can
+     * filter by voice. The donut still shows who is talking.
+     */
+    const organic = curM;
+    const prevOrganic = prevM;
 
     /* ── headline: what the public says vs what the press prints ───────── */
     const tally = (list) => {
@@ -505,7 +554,7 @@ const getCMBrief = async (req, res) => {
     };
     const outlets = group(curN, (a) => a.source_name, 'outlet')
       .filter((o) => o.n >= 5).sort((a, b) => (a.net ?? 999) - (b.net ?? 999)).slice(0, 8);
-    const categories = group(curN, (a) => a.category, 'category').sort((a, b) => b.n - a.n);
+    const categories = group(curN, (a) => a.campaign_topic, 'category').sort((a, b) => b.n - a.n);
 
     /* ── geography: news-led (82% district coverage vs 33% on social) ──── */
     const geo = new Map();
@@ -1486,6 +1535,30 @@ const getCMBrief = async (req, res) => {
 
     /* 2 ── every district carrying adverse weight ----------------------- */
     for (const d of districts) {
+      // In CM scope the card links to the CM's MENTIONS in that district, so
+      // it is computed from mentions alone — the figure is what the link opens.
+      if (cmScoped) {
+        if (d.social_anti < 3) continue;
+        const pressure = d.social_scored ? Math.round((d.social_anti / d.social_scored) * 100) : 0;
+        const posts = opposingBy((m) => m.detected_location?.district === d.district);
+        const themes = themesOf(posts, 3);
+        addRec({
+          kind: 'district',
+          headline: `${d.district}: ${pressure}% of mentions there are against us`,
+          metric: String(d.social_anti),
+          unit: 'opposing posts',
+          detail: `${d.social_anti} opposing of ${d.social_scored} mentions that took a side`
+            + (themes.length ? `, recurring on ${themes.map((t) => t.term).join(', ')}` : '') + '.',
+          action: `Send the collector a brief for ${d.district} and place a local response in the district press.`,
+          themes,
+          evidence: { social: d.social, adverse: d.social_anti },
+          quotes: posts.slice().sort((a, b) => engagementOf(b.engagement) - engagementOf(a.engagement))
+            .slice(0, 3).map((m) => m.content?.text).filter(Boolean),
+          link: { page: 'district', district: d.district },
+          impact: impactOf({ adverse: d.social_anti, share: pressure / 100 }),
+        });
+        continue;
+      }
       const adverse = d.news_negative + d.social_anti;
       if (adverse < 3) continue;
       const share = d.pressure / 100;
@@ -1514,7 +1587,9 @@ const getCMBrief = async (req, res) => {
     }
 
     /* 3 ── ministers drawing fire -------------------------------------- */
-    for (const m of ministers) {
+    // Not on the CM's brief: a minister named alongside the CM is not the
+    // CM's issue, and no list can isolate "posts naming both".
+    for (const m of (cmScoped ? [] : ministers)) {
       if (m.anti < 5) continue;
       const share = (m.anti + m.pro) ? m.anti / (m.anti + m.pro) : 0;
       if (share < 0.4) continue;
@@ -1549,7 +1624,7 @@ const getCMBrief = async (req, res) => {
         action: `Offer ${o.outlet} a briefing and a named spokesperson.`,
         themes: [],
         evidence: { articles: o.n, negative: o.negative, positive: o.positive },
-        link: { page: 'articles', stance: 'opposing' },
+        link: { page: 'articles', stance: 'opposing', source: o.outlet },
         impact: impactOf({ adverse: o.negative, share: o.n ? o.negative / o.n : 0 }),
       });
     }
@@ -1604,7 +1679,9 @@ const getCMBrief = async (req, res) => {
           opposingPosts.filter((d) => fast.some((x) => x.url && x.url === d.tweet_url)), 3,
         ),
         evidence: { posts: fast.length, reach, fastest: lead.multiple, url: lead.url },
-        link: { page: 'mentions', stance: 'opposing' },
+        // The post itself — "all opposing posts" is not the evidence for
+        // "these posts are spreading".
+        link: lead.url ? { page: 'external', url: lead.url } : null,
         impact: impactOf({ adverse: 8 * fast.length, share: 1, reach, rising: true }),
       });
     }
@@ -1823,6 +1900,9 @@ const getCMBrief = async (req, res) => {
        */
       issue_min: Math.max(3, Math.min(10, Math.round(curM.length / 40))),
       leader: leaderFilter,
+      // The CM scope applied to every figure; the page adds `leader=<seat>`
+      // to every evidence link so the destination shows the same rows.
+      scope: cmScoped ? { kind: 'cm', leader: cmName, seat: cmSeat } : { kind: 'state' },
       /**
        * Who the report is about and where their area is.
        *

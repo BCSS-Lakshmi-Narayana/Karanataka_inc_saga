@@ -134,6 +134,8 @@ exports.getArticles = async (req, res) => {
       source,
       startDate,
       endDate,
+      leader_seat,
+      topic,
     } = req.query;
 
     // Never show articles from these domains in the UI
@@ -168,8 +170,21 @@ exports.getArticles = async (req, res) => {
     if (district && district !== 'all') {
       filter['detected_location.district'] = district;
     }
+    // leader_seat=<constituency>: articles naming that seat's leader or the
+    // seat itself — the same matcher Mentions and Alerts use (see
+    // leaderMentionService), so the CM brief's article counts drill into
+    // exactly the articles it counted.
+    if (leader_seat) {
+      const { getArticleEvidenceIds } = require('../services/leaderMentionService');
+      filter._id = { $in: await getArticleEvidenceIds(String(leader_seat)) };
+    }
     if (category && category !== 'all') {
       filter.category = category;
+    }
+    // The 15-topic issue label - same field the article card shows and the
+    // CM brief groups on, so a brief figure drills into exactly its rows.
+    if (topic && topic !== 'all') {
+      filter.campaign_topic = String(topic);
     }
     if (source_type && source_type !== 'all') {
       filter.source_type = source_type;
@@ -369,9 +384,9 @@ exports.updateArticleSentiment = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Invalid sentiment' });
     }
     /**
-     * Same rule as the Alert override: `sentiment` is the article's RAW tone,
-     * so a correction changes the tone and the risk that follows it — never
-     * the stance, which is derived from who the article is about.
+     * One verdict per article: `sentiment` IS the client-relative verdict, so
+     * a correction moves the stance and target_sentiment with it — otherwise
+     * the card reads "Positive" while the stance badge still says Opposing.
      *
      * `manual_sentiment_override` marks the record so a bulk re-analysis
      * (rssAnalysisService) skips it instead of silently undoing the correction.
@@ -383,7 +398,8 @@ exports.updateArticleSentiment = async (req, res) => {
       {
         $set: {
           sentiment,
-          generic_sentiment: sentiment,
+          target_sentiment: sentiment,
+          political_stance: { positive: 'pro_target', negative: 'anti_target', neutral: 'neutral' }[sentiment],
           risk_level: riskLevel,
           risk_score: riskScore,
           needs_review: false,

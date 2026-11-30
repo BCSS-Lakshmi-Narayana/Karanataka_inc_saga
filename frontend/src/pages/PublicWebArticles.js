@@ -1,5 +1,6 @@
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { ISSUE_TOPICS } from '../config/issueTopics';
 import { CalendarDays, Check, ChevronDown, ExternalLink, Globe, Newspaper, Search, RefreshCw, Loader2, Filter, AlertTriangle, X } from 'lucide-react';
 import api from '../lib/api';
 import { Card, CardContent } from '../components/ui/card';
@@ -87,7 +88,11 @@ const PublicWebArticles = () => {
   const [dbSearch, setDbSearch] = useState(() => searchParams.get('search') || '');
   const [dbStance, setDbStance] = useState(() => searchParams.get('stance') || 'all');
   const [dbSource, setDbSource] = useState(() => searchParams.get('source') || 'all');
-  const [dbCategory, setDbCategory] = useState(() => searchParams.get('category') || 'all');
+  // Holds an ISSUE (campaign_topic). `category` is the legacy URL spelling.
+  const [dbCategory, setDbCategory] = useState(() => searchParams.get('topic') || searchParams.get('category') || 'all');
+  // ?leader=<seat>: articles naming that seat's leader or the seat itself
+  // (same matcher as Mentions and Alerts) - how the CM brief drills in.
+  const [dbLeader, setDbLeader] = useState(() => searchParams.get('leader') || '');
   const [dbDistrict, setDbDistrict] = useState('all');
   const [dbLanguage, setDbLanguage] = useState('all');
   const [dbDateRange, setDbDateRange] = useState(() => ({
@@ -100,6 +105,9 @@ const PublicWebArticles = () => {
   const [dbErrorMessage, setDbErrorMessage] = useState('');
 
   const hasDbFilters = Boolean(
+    dbLeader ||
+    (dbStance && dbStance !== 'all') ||
+    (dbSource && dbSource !== 'all') ||
     dbSearch.trim() ||
     (dbCategory && dbCategory !== 'all') ||
     (dbDistrict && dbDistrict !== 'all') ||
@@ -109,6 +117,9 @@ const PublicWebArticles = () => {
   );
 
   const clearDbFilters = () => {
+    setDbLeader('');
+    setDbStance('all');
+    setDbSource('all');
     setDbSearch('');
     setDbCategory('all');
     setDbDistrict('all');
@@ -139,12 +150,16 @@ const PublicWebArticles = () => {
           limit: 20,
           search: dbSearch || undefined,
           district: dbDistrict !== 'all' ? dbDistrict : undefined,
-          category: dbCategory !== 'all' ? dbCategory : undefined,
+          topic: dbCategory !== 'all' ? dbCategory : undefined,
+          leader_seat: dbLeader || undefined,
           stance: dbStance !== 'all' ? dbStance : undefined,
           source: dbSource !== 'all' ? dbSource : undefined,
           language: dbLanguage !== 'all' ? dbLanguage : undefined,
-          startDate: dbDateRange.start || undefined,
-          endDate: dbDateRange.end || undefined,
+          // Local (IST) calendar days sent as exact instants - the same
+          // convention as Mentions and Alerts, so one date range selects
+          // the same window on every page.
+          startDate: dbDateRange.start ? new Date(`${dbDateRange.start}T00:00:00`).toISOString() : undefined,
+          endDate: (dbDateRange.end || dbDateRange.start) ? new Date(`${dbDateRange.end || dbDateRange.start}T23:59:59.999`).toISOString() : undefined,
         }
       });
       const { articles = [], pagination } = response.data;
@@ -157,7 +172,7 @@ const PublicWebArticles = () => {
       setIsDbLoading(false);
       setIsDbLoadingMore(false);
     }
-  }, [dbSearch, dbStance, dbSource, dbCategory, dbDistrict, dbLanguage, dbDateRange]);
+  }, [dbSearch, dbStance, dbSource, dbCategory, dbLeader, dbDistrict, dbLanguage, dbDateRange]);
 
   // ── Live news search API ──
   const runLiveSearch = useCallback(async (overrideQuery) => {
@@ -193,7 +208,7 @@ const PublicWebArticles = () => {
       runLiveSearch(SUGGESTED_QUERIES[0]);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeTab, dbSearch, dbStance, dbSource, dbCategory, dbDistrict, dbLanguage, dbDateRange, fetchDbArticles]);
+  }, [activeTab, dbSearch, dbStance, dbSource, dbCategory, dbLeader, dbDistrict, dbLanguage, dbDateRange, fetchDbArticles]);
 
   const liveSources = useMemo(() => {
     const items = liveArticles.map((article) => article.source);
@@ -277,17 +292,15 @@ const PublicWebArticles = () => {
               />
             </div>
 
-            {/* Category Filter */}
+            {/* Issue filter — the same 15 issues every other page uses
+                (campaign_topic), not the engine's coarse category. */}
             <FilterDropdown
               value={dbCategory}
               onChange={setDbCategory}
-              placeholder="All Categories"
+              placeholder="All Issues"
               options={[
-                { value: 'all', label: 'All Categories' },
-                ...['crime', 'politics', 'development', 'agriculture', 'health', 'education', 'law_order', 'communal', 'accident', 'sports', 'culture', 'infrastructure', 'economy', 'technology', 'entertainment', 'general'].map((c) => ({
-                  value: c,
-                  label: c.replace('_', ' ').replace(/\b\w/g, (l) => l.toUpperCase()),
-                })),
+                { value: 'all', label: 'All Issues' },
+                ...ISSUE_TOPICS.map((t) => ({ value: t, label: t })),
               ]}
             />
 
@@ -355,6 +368,12 @@ const PublicWebArticles = () => {
 
             {/* Stats & Refresh */}
             <div className="flex items-center gap-2">
+              {dbLeader && (
+                <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200 whitespace-nowrap">
+                  Leader of {dbLeader} · named or seat named
+                  <button type="button" onClick={() => setDbLeader('')} className="ml-0.5 hover:opacity-70">&times;</button>
+                </span>
+              )}
               {!isDbLoading && dbPagination.total > 0 && (
                 <span className="text-xs text-slate-500 whitespace-nowrap">
                   <span className="font-semibold text-slate-700">{dbPagination.total.toLocaleString()}</span> articles
