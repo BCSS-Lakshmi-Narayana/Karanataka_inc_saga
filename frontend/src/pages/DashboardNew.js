@@ -788,43 +788,21 @@ const Dashboard = () => {
           {/* Col 1-2: Grievance Analytics (Pie) */}
           <div className={`${categoryAnalytics ? 'lg:col-span-2' : 'lg:col-span-2'} h-[280px] overflow-hidden`}>
             {categoryAnalytics && (() => {
-              const rawTopics = categoryAnalytics.topics || [];
-              const canonicalizeTopicName = (name) => {
-                const original = String(name || '').trim();
-                if (!original) return '';
-                const normalized = original
-                  .replace(/[_-]+/g, ' ')
-                  .replace(/\s+/g, ' ')
-                  .trim()
-                  .toLowerCase();
-
-                if (normalized === 'normal' || normalized === 'govt praise' || normalized === 'government praise' || normalized === 'general praise' || normalized === 'general complaint') return 'General Complaint';
-                if (normalized === 'public complaint') return 'Public Complaint';
-                if (normalized === 'political criticism') return 'Political Criticism';
-                if (normalized === 'corruption complaint') return 'Corruption Complaint';
-                if (normalized === 'traffic complaint') return 'Traffic Complaint';
-                if (normalized === 'public nuisance') return 'Public Nuisance';
-                if (normalized === 'road and infrastructure' || normalized === 'road & infrastructure') return 'Road & Infrastructure';
-                if (normalized === 'law and order' || normalized === 'law & order') return 'Law & Order';
-                if (normalized === 'hate speech') return 'Hate Speech';
-
-                return normalized
-                  .split(' ')
-                  .filter(Boolean)
-                  .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-                  .join(' ');
-              };
-
-              const mergedTopicMap = rawTopics.reduce((acc, topic) => {
-                const normalizedName = canonicalizeTopicName(topic?.name);
-                const count = Number(topic?.count) || 0;
-                if (!normalizedName || count <= 0) return acc;
-                acc[normalizedName] = (acc[normalizedName] || 0) + count;
-                return acc;
-              }, {});
-              const topics = Object.entries(mergedTopicMap)
-                .map(([name, count]) => ({ name, count }))
+              // Issues are already the ONE 15-topic label every page uses
+              // (analysis.topic), so no renaming here: the name shown is the
+              // name the Mentions filter matches.
+              const allTopics = (categoryAnalytics.topics || [])
+                .map((t) => ({ name: String(t?.name || '').trim(), count: Number(t?.count) || 0 }))
+                .filter((t) => t.name && t.count > 0 && !['Normal', 'None'].includes(t.name))
                 .sort((a, b) => b.count - a.count);
+              // Top 7 issues get their own colour; the rest fold into "Other"
+              // so the donut stays readable and every slice is labelled.
+              const TOP_N = 7;
+              const restCount = allTopics.slice(TOP_N).reduce((n, t) => n + t.count, 0);
+              const topics = [
+                ...allTopics.slice(0, TOP_N),
+                ...(restCount ? [{ name: 'Other', count: restCount, other: allTopics.slice(TOP_N).map((t) => t.name) }] : []),
+              ];
               const total = topics.reduce((s, t) => s + t.count, 0);
 
               if (topics.length === 0) {
@@ -835,7 +813,7 @@ const Dashboard = () => {
                         <div className="p-1.5 bg-violet-100 rounded-lg">
                           <BarChart3 className="h-3.5 w-3.5 text-violet-600" />
                         </div>
-                        <h3 className="text-[13px] font-semibold text-foreground">Grievance Analytics</h3>
+                        <h3 className="text-[13px] font-semibold text-foreground">Mentions by Issue</h3>
                       </div>
                     </div>
                     <div className="flex-1 flex flex-col items-center justify-center p-4 text-center">
@@ -845,15 +823,11 @@ const Dashboard = () => {
                 );
               }
 
-              const TOPIC_COLORS = {
-                'Political Criticism': '#8b5cf6', 'Hate Speech': '#ef4444', 'Public Complaint': '#3b82f6',
-                'Corruption Complaint': '#f97316', 'General Complaint': '#10b981', 'Traffic Complaint': '#f59e0b',
-                'Public Nuisance': '#f43f5e', 'Road & Infrastructure': '#eab308', 'Law & Order': '#6366f1'
-              };
-
-              const pieData = topics.map(t => ({
-                name: t.name, value: t.count, color: TOPIC_COLORS[t.name] || '#6b7280'
-              }));
+              // Colour follows the RANK slot of the top issues (fixed order),
+              // and "Other" is always neutral slate.
+              const SLOT_COLORS = ['#4f46e5', '#0284c7', '#0d9488', '#d97706', '#db2777', '#7c3aed', '#65a30d'];
+              const colorOf = (t, i) => (t.name === 'Other' ? '#94a3b8' : SLOT_COLORS[i % SLOT_COLORS.length]);
+              const pieData = topics.map((t, i) => ({ name: t.name, value: t.count, color: colorOf(t, i) }));
 
               return (
                 <Card className="border border-border/50 shadow-sm hover:shadow-md transition-all overflow-hidden h-full flex flex-col">
@@ -862,7 +836,7 @@ const Dashboard = () => {
                       <div className="p-1.5 bg-violet-100 rounded-lg">
                         <BarChart3 className="h-3.5 w-3.5 text-violet-600" />
                       </div>
-                      <h3 className="text-[13px] font-semibold text-foreground">Grievance Analytics</h3>
+                      <h3 className="text-[13px] font-semibold text-foreground">Mentions by Issue</h3>
                       <span className="text-[10px] text-muted-foreground ml-1">({total} total)</span>
                     </div>
                     <Link to="/grievances" className="text-[11px] text-violet-600 hover:text-violet-700 font-medium flex items-center gap-0.5 transition-colors">
@@ -886,26 +860,27 @@ const Dashboard = () => {
                       </ResponsiveContainer>
                       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                         <p className="text-2xl font-bold text-foreground leading-none">{total}</p>
-                        <p className="text-[8px] text-muted-foreground uppercase tracking-widest mt-1">Grievances</p>
+                        <p className="text-[8px] text-muted-foreground uppercase tracking-widest mt-1">Mentions</p>
                       </div>
                     </div>
 
                     {/* Right Half: Category list */}
                     <div className="w-1/2 space-y-1 h-full overflow-y-auto pl-1 pr-1 custom-scrollbar">
-                      {topics.map((topic) => {
+                      {topics.map((topic, i) => {
                         const pct = total ? Math.round(topic.count / total * 100) : 0;
-                        const color = TOPIC_COLORS[topic.name] || '#6b7280';
+                        const color = colorOf(topic, i);
                         return (
                           <Link
                             key={topic.name}
-                            to={`/grievances?grievance_type=${encodeURIComponent(topic.name)}`}
+                            title={topic.other ? topic.other.join(', ') : undefined}
+                            to={topic.other ? '/grievances' : `/grievances?grievance_type=${encodeURIComponent(topic.name)}`}
                             className="flex items-center gap-2 px-2 py-1 rounded hover:bg-violet-50 dark:hover:bg-violet-500/5 transition-colors group cursor-pointer"
                           >
                             <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: color }} />
                             <span className="text-[11px] font-medium text-foreground flex-1 truncate group-hover:text-violet-700 transition-colors">
                               {topic.name}
                             </span>
-                            <span className="text-[10px] font-bold tabular-nums text-right" style={{ color }}>{pct}%</span>
+                            <span className="text-[10px] font-semibold tabular-nums text-right text-slate-600">{topic.count} · {pct}%</span>
                           </Link>
                         );
                       })}

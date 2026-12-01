@@ -115,3 +115,6 @@ backend/.env.save
 
 # Label-normalisation backups (scraped post data) - never commit
 backups/
+# More voter rolls (names, EPIC ids) and their upload JSON - never commit
+backend/chikkodi_excel/
+backend/varuna_excel/

@@ -500,7 +500,11 @@ const buildListQuery = (params = {}, options = {}) => {
  * disabled.
  */
 const buildBskRelevanceMatch = (params = {}) => {
-    const bskOnly = String(params.bsk_only ?? 'true').toLowerCase() !== 'false';
+    // OFF unless asked for (?bsk_only=true). Every mention is now hand-reviewed
+    // as relevant, and this keyword filter (CM / KPCC tokens only) dropped every
+    // post about the opposition or other ministers — so dashboard widgets
+    // showed 802 "grievances" while the Mentions page they link to showed 1,713.
+    const bskOnly = String(params.bsk_only ?? 'false').toLowerCase() === 'true';
     if (!bskOnly) return {};
     const { HARD_BSK_TOKENS } = require('../services/bskRelevanceFilterService');
     const bskRegex = new RegExp(
@@ -1689,7 +1693,7 @@ const getStats = async (req, res) => {
 
 const getDashboardStats = async (req, res) => {
     try {
-        const bskOnly = String(req.query.bsk_only ?? 'true').toLowerCase() !== 'false';
+        const bskOnly = String(req.query.bsk_only ?? 'false').toLowerCase() === 'true';
         const { constituencyFilter, mergeFilter } = require('../middleware/scopeMiddleware');
         const scopeMatch = req.scope?.canSeeAll ? {} : constituencyFilter(req.scope, { extraFields: ['routing_targets.constituencies'] });
         const scopeKey = req.scope?.canSeeAll
@@ -1896,7 +1900,7 @@ const analyzeAllGrievances = async (req, res) => {
  */
 const getSentimentAnalytics = async (req, res) => {
     try {
-        const bskOnly = String(req.query.bsk_only ?? 'true').toLowerCase() !== 'false';
+        const bskOnly = String(req.query.bsk_only ?? 'false').toLowerCase() === 'true';
         // RBAC: per-user cache key so scoped MLAs don't see the cached statewide payload.
         const scopeKey = req.scope?.canSeeAll
             ? 'all'
@@ -2115,13 +2119,13 @@ const getDistinctCategories = async (req, res) => {
 
 const getCategoryAnalytics = async (req, res) => {
     try {
-        const bskOnly = String(req.query.bsk_only ?? 'true').toLowerCase() !== 'false';
+        const bskOnly = String(req.query.bsk_only ?? 'false').toLowerCase() === 'true';
         const { constituencyFilter, mergeFilter } = require('../middleware/scopeMiddleware');
         const scopeMatch = req.scope?.canSeeAll ? {} : constituencyFilter(req.scope, { extraFields: ['routing_targets.constituencies'] });
         const scopeKey = req.scope?.canSeeAll
             ? 'all'
             : [...(req.scope?.constituencyKeys || [])].sort().join(',');
-        const cacheKey = `grievances:category-analytics:v2:bsk=${bskOnly}:scope=${scopeKey}`;
+        const cacheKey = `grievances:category-analytics:v3:bsk=${bskOnly}:scope=${scopeKey}`;
         const cached = await cacheService.get(cacheKey);
         if (cached) return res.status(200).json(cached);
 
@@ -2140,7 +2144,8 @@ const getCategoryAnalytics = async (req, res) => {
                         topic: {
                             $let: {
                                 vars: {
-                                    gt: { $trim: { input: { $ifNull: ['$analysis.grievance_type', ''] } } },
+                                    // The ONE issue label (15-topic taxonomy) every page shows.
+                                    gt: { $trim: { input: { $ifNull: ['$analysis.topic', { $ifNull: ['$analysis.grievance_type', ''] }] } } },
                                     cat: { $trim: { input: { $ifNull: ['$analysis.category', ''] } } }
                                 },
                                 in: {
@@ -2259,7 +2264,8 @@ const getMapGrievances = async (req, res) => {
                                     {
                                         $let: {
                                             vars: {
-                                                gt: { $trim: { input: { $ifNull: ['$analysis.grievance_type', ''] } } },
+                                                // The ONE issue label (15-topic taxonomy) every page shows.
+                                    gt: { $trim: { input: { $ifNull: ['$analysis.topic', { $ifNull: ['$analysis.grievance_type', ''] }] } } },
                                                 cat: { $trim: { input: { $ifNull: ['$analysis.category', ''] } } }
                                             },
                                             in: {
@@ -2443,7 +2449,8 @@ const getLocationSummary = async (req, res) => {
                         topic: {
                             $let: {
                                 vars: {
-                                    gt: { $trim: { input: { $ifNull: ['$analysis.grievance_type', ''] } } },
+                                    // The ONE issue label (15-topic taxonomy) every page shows.
+                                    gt: { $trim: { input: { $ifNull: ['$analysis.topic', { $ifNull: ['$analysis.grievance_type', ''] }] } } },
                                     cat: { $trim: { input: { $ifNull: ['$analysis.category', ''] } } }
                                 },
                                 in: {

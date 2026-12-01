@@ -180,8 +180,14 @@ async function main() {
                 const analysis = await withManualReview(buildAnswer(L, text), () => performFullAnalysis(content, settings, keywords, { skipAlert: true }));
                 if (!analysis) throw new Error('analysis did not complete');
                 const source = content.source_id ? await Source.findOne({ id: content.source_id }).select('category').lean() : null;
-                const velocity = await checkVelocity(content, settings);
-                await upsertAlertForContent({ content, analysis, velocity, source, settings });
+                // A post collected only by an EVENT (no monitored profile) belongs on the
+                // Events page; the event scanner never raises an ordinary alert for it,
+                // so neither does the review.
+                const eventOnly = !content.source_id && Array.isArray(content.event_ids) && content.event_ids.length > 0;
+                if (!eventOnly) {
+                    const velocity = await checkVelocity(content, settings);
+                    await upsertAlertForContent({ content, analysis, velocity, source, settings });
+                }
                 await markReviewed('contents', L.id, file);
                 const a = await mongoose.connection.db.collection('analyses').findOne({ content_id: L.id }, { sort: { _id: -1 } });
                 stance = a && a.llm_analysis && a.llm_analysis.stance;
