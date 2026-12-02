@@ -136,6 +136,98 @@ const normalizeUsername = (value) => {
     return INSTAGRAM_USERNAME_RE.test(name) ? name : null;
 };
 
+/*
+ * ─── IG Downloader API v2 ────────────────────────────────────────────────
+ * The provider retired the v1 routes (/api/instagram/posts, /userInfo, …
+ * now answer 404 "Endpoint does not exist") and moved to /api/v2/instagram/*
+ * with a new, flat payload:
+ *   posts/stories → { result: { items: [ { id, type, media: [ { type, url,
+ *                     thumbnailUrl, width, height, versions[] } ], shortcode,
+ *                     permalink, caption (string), takenAt, likeCount,
+ *                     commentCount, owner: { userId, username, fullName,
+ *                     avatarUrl, isVerified } } ], pageInfo: { hasNextPage, maxId } } }
+ *   userInfo/profile → { result: { userId, username, fullName, avatarUrl,
+ *                     isVerified, biography, postsCount, followersCount, … } }
+ *
+ * Every consumer (monitorService, searchPosts, the stories monitor) reads the
+ * v1 field names, so the v2 reply is translated back to them HERE — one place
+ * — instead of teaching every parser a second shape. The v2 `media` array is
+ * moved to `media_v2`: monitorService unwraps a `.media` key as a wrapper
+ * node, which would swallow the post.
+ */
+const V2 = '/api/v2/instagram';
+
+const legacyMedia = (m = {}) => {
+    const isVideo = String(m.type || '').toLowerCase() === 'video';
+    const out = {
+        media_type: isVideo ? 2 : 1,
+        image_versions2: { candidates: [{ url: m.thumbnailUrl || m.url, width: m.width, height: m.height }] },
+    };
+    if (isVideo) {
+        const versions = Array.isArray(m.versions) && m.versions.length ? m.versions : [m];
+        out.video_versions = versions.filter((v) => v && v.url).map((v) => ({ url: v.url, width: v.width, height: v.height }));
+    }
+    return out;
+};
+
+const legacyOwner = (o = {}) => ({
+    pk: o.userId, id: o.userId, username: o.username, full_name: o.fullName,
+    profile_pic_url: o.avatarUrl, is_verified: o.isVerified, is_private: o.isPrivate,
+});
+
+/** One v2 post/story item → the v1 field names the parsers read. v1 items pass through. */
+const toLegacyItem = (it) => {
+    if (!it || typeof it !== 'object') return it;
+    const isV2 = 'takenAt' in it || 'likeCount' in it || typeof it.caption === 'string' || Array.isArray(it.media);
+    if (!isV2) return it;
+    const { media, ...rest } = it;
+    const list = Array.isArray(media) ? media : [];
+    const first = list[0] || {};
+    const owner = legacyOwner(it.owner);
+    const caption = typeof it.caption === 'string' ? it.caption : (it.caption?.text || '');
+    return {
+        ...rest,
+        media_v2: list,
+        pk: it.id,
+        code: it.shortcode,
+        caption: { text: caption },
+        caption_text: caption,
+        taken_at: it.takenAt,
+        like_count: it.likeCount,
+        comment_count: it.commentCount,
+        view_count: it.viewCount ?? it.playCount ?? it.videoViewCount,
+        ...legacyMedia(first),
+        media_type: list.length > 1 ? 8 : legacyMedia(first).media_type,
+        ...(list.length > 1 ? { carousel_media: list.map(legacyMedia) } : {}),
+        user: owner,
+        owner: { ...(it.owner || {}), ...owner },
+    };
+};
+
+/** v2 list reply → same body, with legacy items exposed at result.items AND items. */
+const toLegacyList = (body) => {
+    const result = body?.result;
+    if (!result || !Array.isArray(result.items)) return body || null;
+    const items = result.items.map(toLegacyItem);
+    return { ...body, items, result: { ...result, items } };
+};
+
+/** v2 profile reply → a v1-style user object (also under `.user`). */
+const toLegacyProfile = (body) => {
+    const u = body?.result;
+    if (!u || typeof u !== 'object' || Array.isArray(u) || !('username' in u || 'userId' in u)) return body || null;
+    const user = {
+        ...legacyOwner(u),
+        biography: u.biography,
+        follower_count: u.followersCount,
+        following_count: u.followingCount,
+        media_count: u.postsCount,
+        external_url: u.externalUrl,
+        is_business: u.isBusiness,
+    };
+    return { ...user, user };
+};
+
 /**
  * Fetch latest posts for a given username.
  */
@@ -146,8 +238,8 @@ const fetchUserPosts = async (username, maxId = "") => {
     try {
         const body = { username: cleanUsername };
         if (maxId) body.maxId = maxId;
-        const response = await rapidPost('/api/instagram/posts', body);
-        return response?.data || null;
+        const response = await rapidPost(`${V2}/posts`, body);
+        return toLegacyList(response?.data);
     } catch (error) {
         return null;
     }
@@ -165,13 +257,13 @@ const fetchUserProfile = async (username) => {
     const cleanUsername = normalizeUsername(username);
     if (!cleanUsername) return null;
 
-    const endpoints = ['/api/instagram/userInfo', '/api/instagram/profile'];
+    const endpoints = [`${V2}/userInfo`, `${V2}/profile`];
 
     for (const path of endpoints) {
         try {
             const response = await rapidPost(path, { username: cleanUsername });
             if (response?.data) {
-                return response.data;
+                return toLegacyProfile(response.data);
             }
         } catch (error) {
             const status = error.response?.status;
@@ -192,8 +284,8 @@ const fetchUserStories = async (username) => {
     if (!cleanUsername) return null;
 
     try {
-        const response = await rapidPost('/api/instagram/stories', { username: cleanUsername });
-        return response?.data || null;
+        const response = await rapidPost(`${V2}/stories`, { username: cleanUsername });
+        return toLegacyList(response?.data);
     } catch (error) {
         return null;
     }
