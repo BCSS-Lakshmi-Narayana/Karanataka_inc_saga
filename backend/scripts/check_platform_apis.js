@@ -38,7 +38,7 @@ const checks = [
     (d) => `search returned ${Array.isArray(d?.items) ? d.items.length : 0} item(s)`],
   ['X/Twitter', () => api.get('twitter', 'user', { username: 'nasa' }),
     (d) => (JSON.stringify(d || {}).includes('rest_id') ? 'user lookup returned a profile' : 'responded (no rest_id in body)')],
-  ['Instagram', () => api.post('instagram', 'api/instagram/userInfo', { username: 'instagram' }, { headers: { 'Content-Type': 'application/json' } }),
+  ['Instagram', () => api.post('instagram', 'api/v2/instagram/userInfo', { username: 'instagram' }, { headers: { 'Content-Type': 'application/json' } }),
     (d) => (d && typeof d === 'object' ? 'userInfo returned a profile' : 'responded')],
   ['Facebook', () => api.get('facebook', 'search/pages', { query: 'nasa' }, { timeout: 20000 }),
     (d) => `page search returned ${Array.isArray(d?.results) ? d.results.length : 0} result(s)`],

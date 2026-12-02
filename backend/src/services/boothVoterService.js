@@ -360,6 +360,7 @@ const getRollElectorTotals = async (constituency) => {
 };
 
 module.exports = {
+  findCommittedImport,
   getRollElectorTotals,
   hasBoothData,
   getBoothsByConstituency,
