@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import api from '../../lib/api';
+import api, { BACKEND_URL as SHARED_BACKEND_URL } from '../../lib/api';
 import { toast } from 'sonner';
 import {
     Download, Loader2, ExternalLink, RefreshCw, ChevronDown, ChevronUp,
@@ -558,7 +558,7 @@ const CriticismReportDetailView = ({ report: r, onClose, onPrint, onUpdate }) =>
 };
 
 export const CriticismReports = ({ openReportCode = '', onReportCodeHandled }) => {
-    const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
+    const BACKEND_URL = SHARED_BACKEND_URL; // https page -> same-origin (no mixed content); see lib/api
     const [reports, setReports] = useState([]);
     const [loading, setLoading] = useState(false);
     const [exporting, setExporting] = useState(false);

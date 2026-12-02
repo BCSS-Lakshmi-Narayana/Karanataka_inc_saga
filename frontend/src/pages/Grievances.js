@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import api, { extractLocationsBatch } from '../lib/api';
+import api, { extractLocationsBatch, BACKEND_URL as SHARED_BACKEND_URL } from '../lib/api';
 import { useAuth } from '../contexts/AuthContext';
 import {
     Search, FileText, CheckCircle2, Calendar, Clock, ArrowLeft,
@@ -308,7 +308,7 @@ const keywordLanguageName = (code) => (
 /* ═══════════════════════════════════════════════════════════════ */
 const Grievances = () => {
     const { hasFeatureAccess } = useRbac();
-    const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
+    const BACKEND_URL = SHARED_BACKEND_URL; // https page -> same-origin (no mixed content); see lib/api
 
     // Get logged-in user from AuthContext (full_name is the canonical field)
     const { user: authUser } = useAuth();
@@ -330,7 +330,7 @@ const Grievances = () => {
     const getProxiedMediaUrl = useCallback((rawUrl) => {
         if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
         if (rawUrl.startsWith('/api/media/stream') || rawUrl.startsWith('/api/media/proxy')) return `${BACKEND_URL}${rawUrl}`;
-        if (rawUrl.startsWith('/') || rawUrl.startsWith(BACKEND_URL)) return rawUrl;
+        if (rawUrl.startsWith('/') || (BACKEND_URL && rawUrl.startsWith(BACKEND_URL))) return rawUrl;
         const needsProxy = (
             rawUrl.includes('twimg.com') ||
             rawUrl.includes('fbcdn.net') ||
@@ -4034,7 +4034,7 @@ const Grievances = () => {
                                         selectedMedia.preview_url,
                                         selectedMedia.preview,
                                         selectedMedia.original_url
-                                    ].filter(Boolean).map(u => getProxiedMediaUrl(u)).filter(Boolean)}
+                                    ].filter(Boolean).flatMap(u => [getProxiedMediaUrl(u), u]).filter(Boolean)}
                                 />
                             )
                         )}

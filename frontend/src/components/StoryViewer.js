@@ -3,13 +3,12 @@ import { X, ChevronLeft, ChevronRight, Volume2, VolumeX, Play, Pause, Download, 
 import { Button } from './ui/button';
 import { cn } from '../lib/utils';
 import { toast } from 'sonner';
-import api from '../lib/api';
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
+import api, { BACKEND_URL as SHARED_BACKEND_URL } from '../lib/api';
+const BACKEND_URL = SHARED_BACKEND_URL; // https page -> same-origin (no mixed content); see lib/api
 
 const proxyUrl = (rawUrl) => {
   if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
-  if (rawUrl.startsWith('/') || rawUrl.startsWith(BACKEND_URL)) return rawUrl;
+  if (rawUrl.startsWith('/') || (BACKEND_URL && rawUrl.startsWith(BACKEND_URL))) return rawUrl;
   if (
     rawUrl.includes('cdninstagram.com') ||
     rawUrl.includes('fbcdn.net') ||

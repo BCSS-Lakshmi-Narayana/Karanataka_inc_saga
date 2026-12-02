@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import api from '../lib/api';
+import api, { BACKEND_URL as SHARED_BACKEND_URL } from '../lib/api';
 import {
   Plus, Trash2, Youtube, Twitter, Instagram, Facebook,
   ExternalLink, Play, Pause, RefreshCw, Search, Clock,
@@ -36,11 +36,11 @@ import StoryViewer from '../components/StoryViewer';
 import AddSourceModal from '../components/AddSourceModal';
 import { VideoModal } from '../components/YoutubeVideoModal';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
+const BACKEND_URL = SHARED_BACKEND_URL; // https page -> same-origin (no mixed content); see lib/api
 
 const proxyUrl = (rawUrl) => {
   if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
-  if (rawUrl.startsWith('/') || rawUrl.startsWith(BACKEND_URL)) return rawUrl;
+  if (rawUrl.startsWith('/') || (BACKEND_URL && rawUrl.startsWith(BACKEND_URL))) return rawUrl;
   if (
     rawUrl.includes('cdninstagram.com') ||
     rawUrl.includes('fbcdn.net') ||

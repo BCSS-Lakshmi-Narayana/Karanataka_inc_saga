@@ -14,7 +14,7 @@ const proxyMediaUrl = (rawUrl) => {
   if (!rawUrl || typeof rawUrl !== 'string') return rawUrl || '';
   const trimmed = rawUrl.trim();
   if (!trimmed) return '';
-  if (trimmed.startsWith('/') || trimmed.startsWith(BACKEND_URL)) return trimmed;
+  if (trimmed.startsWith('/') || (BACKEND_URL && trimmed.startsWith(BACKEND_URL))) return trimmed;
   if (NEEDS_PROXY_RE.test(trimmed)) {
     return `${BACKEND_URL}/api/media/stream?url=${encodeURIComponent(trimmed)}`;
   }

@@ -8,7 +8,7 @@ import {
   TrendingUp, Eye, Heart, MessageCircle,
   User, Calendar, AlertCircle, Clock, Download, Tag, Pause, Play, Loader2, BadgeCheck, Plus, Circle, Volume2, VolumeX
 } from 'lucide-react';
-import api from '../lib/api';
+import api, { BACKEND_URL as SHARED_BACKEND_URL } from '../lib/api';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Input } from '../components/ui/input';
@@ -31,11 +31,11 @@ import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
 import { useInstagramCache } from '../contexts/InstagramCacheContext';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
+const BACKEND_URL = SHARED_BACKEND_URL; // https page -> same-origin (no mixed content); see lib/api
 
 const proxyUrl = (rawUrl) => {
   if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
-  if (rawUrl.startsWith('/') || rawUrl.startsWith(BACKEND_URL)) return rawUrl;
+  if (rawUrl.startsWith('/') || (BACKEND_URL && rawUrl.startsWith(BACKEND_URL))) return rawUrl;
   if (
     rawUrl.includes('cdninstagram.com') ||
     rawUrl.includes('fbcdn.net') ||

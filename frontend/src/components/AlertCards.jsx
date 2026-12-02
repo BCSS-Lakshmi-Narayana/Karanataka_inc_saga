@@ -1836,7 +1836,26 @@ export const YoutubeAlertCard = ({ alert, content, source, onResolve, onAddSourc
 
     const metrics = content?.engagement || {};
     const date = content?.published_at ? new Date(content.published_at).toLocaleDateString() : '';
-    const thumbnailUrl = content?.thumbnails?.medium?.url || content?.thumbnails?.default?.url || 'https://img.youtube.com/vi/placeholder/mqdefault.jpg';
+    /*
+     * The thumbnail comes from the VIDEO ID. Alerts from the channel monitor
+     * carry no `thumbnails` object, and the old fallback was a literal
+     * "vi/placeholder" URL — YouTube answers it with a real (grey "…") image,
+     * so onError never fired and every such card showed the placeholder.
+     * The id is read from every place it can live: the content id, the watch
+     * / youtu.be / shorts / live / embed URL on the alert, content or media.
+     */
+    const ytId = (() => {
+        const isId = (v) => /^[A-Za-z0-9_-]{11}$/.test(String(v || ''));
+        if (isId(content?.content_id)) return content.content_id;
+        const urls = [alert.content_url, content?.content_url, ...(Array.isArray(content?.media) ? content.media.map((m) => m?.url) : [])];
+        for (const u of urls) {
+            const mm = String(u || '').match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/live\/|\/embed\/)([A-Za-z0-9_-]{11})/);
+            if (mm) return mm[1];
+        }
+        return null;
+    })();
+    const thumbnailUrl = content?.thumbnails?.high?.url || content?.thumbnails?.medium?.url || content?.thumbnails?.default?.url
+        || (ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : '');
     const isGrid = viewMode === 'grid';
     const contentText = content?.text || alert.description || '';
     const shouldShowReadMore = contentText.length > 150 || (contentText.match(/\n/g) || []).length >= 2;
@@ -2119,10 +2138,9 @@ export const YoutubeAlertCard = ({ alert, content, source, onResolve, onAddSourc
                         alt={alert.title}
                         className="w-full h-full object-cover"
                         onError={(e) => {
-                            if (alert.content_url && alert.content_url.includes('v=')) {
-                                const vid = alert.content_url.split('v=')[1]?.split('&')[0];
-                                if (vid) e.target.src = `https://img.youtube.com/vi/${vid}/mqdefault.jpg`;
-                            }
+                            // Stored thumbnail URL expired → the id-based one; once.
+                            const fallback = ytId ? `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg` : '';
+                            if (fallback && e.target.src !== fallback) e.target.src = fallback;
                         }}
                     />
                     {/* Download Progress Overlay */}
@@ -2143,9 +2161,12 @@ export const YoutubeAlertCard = ({ alert, content, source, onResolve, onAddSourc
                             </div>
                         </div>
                     )}
-                    <div className="absolute bottom-1 right-1 bg-black/80 text-white text-xs font-medium px-1.5 py-0.5 rounded">
-                        {content?.duration || '0:00'}
-                    </div>
+                    {/* No stored length → no badge ("0:00" read as an empty video). */}
+                    {content?.duration && (
+                        <div className="absolute bottom-1 right-1 bg-black/80 text-white text-xs font-medium px-1.5 py-0.5 rounded">
+                            {content.duration}
+                        </div>
+                    )}
                 </a>
 
                 {/* Info Section */}

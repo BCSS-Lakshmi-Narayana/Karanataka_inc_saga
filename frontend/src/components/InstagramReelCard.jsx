@@ -25,7 +25,7 @@ import ReasonModal from './ReasonModal';
 
 const proxyUrl = (rawUrl) => {
   if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
-  if (rawUrl.startsWith('/') || rawUrl.startsWith(BACKEND_URL)) return rawUrl;
+  if (rawUrl.startsWith('/') || (BACKEND_URL && rawUrl.startsWith(BACKEND_URL))) return rawUrl;
   if (
     rawUrl.includes('cdninstagram.com') ||
     rawUrl.includes('fbcdn.net') ||

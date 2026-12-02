@@ -5,7 +5,7 @@ import VoterProfilePanel from '../components/VoterProfilePanel';
 import SocialNarrativePanel from '../components/SocialNarrativePanel';
 import CompareModal from '../components/compare/CompareModal';
 import DistrictNewsPanel from '../components/DistrictNewsPanel';
-import api from '../lib/api';
+import api, { BACKEND_URL as SHARED_BACKEND_URL } from '../lib/api';
 import { Card } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '../components/ui/tabs';
@@ -18,7 +18,7 @@ import { toast } from 'sonner';
 import { partyStyle as partyStyleFor } from '../config/partyColors';
 import { BRAND } from '../config/partyMedia';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
+const BACKEND_URL = SHARED_BACKEND_URL; // https page -> same-origin (no mixed content); see lib/api
 
 
 const titleCase = (value) =>
@@ -31,7 +31,7 @@ const getProxiedMediaUrl = (rawUrl) => {
   if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
   if (rawUrl.startsWith('/api/media/stream') || rawUrl.startsWith('/api/media/proxy'))
     return `${BACKEND_URL}${rawUrl}`;
-  if (rawUrl.startsWith('/') || rawUrl.startsWith(BACKEND_URL)) return rawUrl;
+  if (rawUrl.startsWith('/') || (BACKEND_URL && rawUrl.startsWith(BACKEND_URL))) return rawUrl;
   const needsProxy =
     rawUrl.includes('twimg.com') ||
     rawUrl.includes('fbcdn.net') ||
