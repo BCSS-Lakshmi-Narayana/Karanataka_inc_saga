@@ -114,7 +114,7 @@ const STANCE = {
 const SCENES = [
   {
     n: 'Karnataka is talking', d: 7500,
-    cap: 'People across Karnataka talk about the government, every minute, on every platform.',
+    cap: 'Every minute, people across Karnataka talk about the government — on X, Instagram, YouTube, Facebook and in the news.',
     render: () => {
       const posts = [
         ['x', 'ರಸ್ತೆ ಗುಂಡಿ ಮುಚ್ಚಿ ಸಾರ್, ದಿನಾ ಅಪಘಾತ ಆಗ್ತಿದೆ', '2 min'],
@@ -148,7 +148,7 @@ const SCENES = [
   },
   {
     n: 'Every post is read', d: 9000,
-    cap: 'Every post is read, translated, and given one clear verdict.',
+    cap: 'Each post is read and translated, then given one verdict — supportive, neutral or opposing — with its issue, place and risk.',
     render: () => (
       <Split
         left={<div><Kinetic lines={['Every post', 'is <em>read.</em>']} /><Sub at={1.5}>Kannada · Hindi · English · one verdict</Sub></div>}
@@ -173,7 +173,7 @@ const SCENES = [
   },
   {
     n: 'Leader & constituency', d: 8500,
-    cap: 'Each post is linked to the leader and the place it names, starting with the CM.',
+    cap: 'Every post is mapped to the leader and constituency it names — starting with the Chief Minister, then every minister and MLA.',
     render: () => {
       // Tags sit on the LEFT and RIGHT only, so none can land on the portrait
       // or on the name underneath it. [label, x offset, y offset, saffron?]
@@ -199,7 +199,7 @@ const SCENES = [
           ))}
           <div className="kpw-a absolute bottom-0 text-center" style={d(3.9)}>
             <div className="font-heading text-3xl font-bold">The Chief Minister</div>
-            <div className="text-xs tracking-[0.3em] uppercase text-white/60">and every leader after</div>
+            <div className="text-xs tracking-[0.3em] uppercase text-white/60">then every minister &amp; MLA</div>
           </div>
         </div>
       );
@@ -207,7 +207,7 @@ const SCENES = [
   },
   {
     n: 'Intelligence Brief', d: 10000,
-    cap: 'The Intelligence Brief shows the CM what needs attention, with the evidence.',
+    cap: 'The Intelligence Brief turns it all into decisions for the CM — what is working, what needs attention, and the evidence behind every number.',
     render: () => (
       <div className="w-full max-w-[1040px]">
         <Kinetic size="text-5xl" lines={['The <em>Intelligence Brief.</em>']} />
@@ -223,6 +223,7 @@ const SCENES = [
           <div className="kpw-card p-5 col-span-3 kpw-sl" style={d(2.6)}>
             <div className="text-xs uppercase tracking-wider text-orange-300 font-semibold">Needs attention</div>
             <div className="mt-1 text-xl font-semibold">Roads &amp; Transport: 88% of those taking a side are against us</div>
+            <div className="mt-2 text-white/65">Recurring: potholes · traffic · tunnel road</div>
             <div className="mt-4 inline-flex items-center gap-1.5 font-semibold text-orange-300 rounded-full px-4 py-1.5 ring-1 ring-orange-400/50"
               style={{ animation: 'kpwPulse 1.6s ease 4.2s infinite' }}>
               See the evidence <ArrowRight className="h-4 w-4" />
@@ -242,7 +243,7 @@ const SCENES = [
   },
   {
     n: 'Statewide MLA sentiment', d: 9000,
-    cap: 'Every MLA gets a sentiment score, ours and the opposition\'s.',
+    cap: 'Across all 224 constituencies, every MLA gets a sentiment score from the posts that name them — ours and the opposition’s.',
     render: () => {
       const rows = [['INC', 'Minister · Bengaluru', 72, 21], ['INC', 'MLA · Mysuru region', 64, 28], ['BJP', 'Opposition leader · Bengaluru', 31, 58], ['JD(S)', 'MLA · Hassan', 36, 49], ['INC', 'MLA · Kalyana Karnataka', 58, 30]];
       const party = { INC: '#16a34a', BJP: SAFFRON, 'JD(S)': '#10b981' };
@@ -275,7 +276,7 @@ const SCENES = [
   },
   {
     n: 'Mentions & articles', d: 9000,
-    cap: 'Mentions and news sit in one feed, filtered in a click.',
+    cap: 'Every mention and news article sits in one feed — filter by verdict, issue, district or date, and every count opens the posts behind it.',
     render: () => {
       const items = [['x', 'opp', 'Roads & Transport', 'Potholes on Outer Ring Road again, no action'], ['news', 'sup', 'Pensions & Welfare', 'Gruha Lakshmi instalment credited on time'], ['yt', 'neu', 'Elections & Politics', 'What the Delimitation Bill means for Karnataka'], ['fb', 'opp', 'Water Supply', 'No drinking water in our ward for three days']];
       return (
@@ -307,7 +308,7 @@ const SCENES = [
   },
   {
     n: 'Alerts in real time', d: 8000,
-    cap: 'When an attack spreads fast, an alert fires, so the team can act within the hour.',
+    cap: 'When an attack starts spreading faster than normal, an alert fires — so the team can decide within the hour how to respond.',
     render: () => (
       <Split
         left={<div><Kinetic lines={['Know <em>first.</em>', 'Act fast.']} /><Sub at={1.6}>Velocity · risk · who is behind it</Sub></div>}
@@ -332,7 +333,7 @@ const SCENES = [
   },
   {
     n: 'Live issues', d: 8500,
-    cap: 'Live issues are tracked as they unfold.',
+    cap: 'Live issues are followed as events — like the Delimitation Bill vote and the Bhadra canal water agitation — as they unfold, hour by hour.',
     render: () => (
       <div className="w-full max-w-[1040px]">
         <Kinetic size="text-5xl" lines={['Live issues, <em>as they unfold.</em>']} />
@@ -355,7 +356,7 @@ const SCENES = [
   },
   {
     n: 'Compare', d: 8500,
-    cap: 'Compare any two seats, side by side.',
+    cap: 'Put any two constituencies or leaders side by side — their mood, their issues, and how it is moving — to see who is gaining ground.',
     render: () => {
       const side = (title, tone, pos, neg, issues, at) => (
         <div className="kpw-card p-6 kpw-a" style={d(at)}>
@@ -381,7 +382,7 @@ const SCENES = [
   },
   {
     n: 'State to booth', d: 8500,
-    cap: 'From the whole state, down to every polling booth.',
+    cap: 'From the whole state down to the polling booth — 224 constituencies, with booth-level voter data for the seats that matter most.',
     render: () => {
       const dots = Array.from({ length: 126 });
       return (
@@ -421,7 +422,7 @@ const SCENES = [
   },
   {
     n: 'Reports & campaigns', d: 8500,
-    cap: 'Reports in one click, and campaign ideas from the ground.',
+    cap: 'Daily briefs and leader reports export as PDF in one click, and AI campaign ideas come straight from what people are saying.',
     render: () => (
       <Split
         left={(
@@ -442,7 +443,7 @@ const SCENES = [
           <div>
             <Kinetic size="text-5xl" lines={['Reports in one click.', '<em>Campaigns</em> from the ground.']} />
             <div className="mt-6 space-y-2">
-              {['Answer pothole complaints ward by ward', 'Put the ASHA pay rise on record'].map((t, i) => (
+              {['Answer the pothole complaints ward by ward', 'Put the ASHA pay rise on record', 'Explain the delimitation stand in Kannada'].map((t, i) => (
                 <div key={t} className="kpw-card px-4 py-3 kpw-sl flex items-center gap-3 text-lg" style={d(2.2 + i * 0.4)}><Sparkles className="h-5 w-5 text-orange-300" />{t}</div>
               ))}
             </div>
@@ -453,7 +454,7 @@ const SCENES = [
   },
   {
     n: 'One verdict', d: 7500,
-    cap: 'One verdict, the same on every page.',
+    cap: 'One verdict per post, the same on every page — and every figure opens the exact posts behind it.',
     render: () => (
       <div className="w-full max-w-[1000px] text-center">
         <Kinetic lines={['One verdict.', '<em>Every page.</em>']} />
@@ -471,7 +472,7 @@ const SCENES = [
   },
   {
     n: 'Karnataka Political Watch', d: 8000,
-    cap: 'Karnataka Political Watch. Every voice, one verdict, on record.',
+    cap: `${BRAND.appName}. Every voice in Karnataka, one verdict, always on record.`,
     render: ({ onReplay, onSignIn, full }) => (
       <div className="text-center w-full max-w-[1000px]">
         <div className="kpw-pop mx-auto h-28 w-28 rounded-full p-[4px]" style={{ ...d(0.2), background: RING }}>
@@ -479,7 +480,7 @@ const SCENES = [
         </div>
         <div className="kpw-a mt-6 font-heading font-extrabold text-5xl tracking-wide uppercase" style={d(0.6)}>{BRAND.appName}</div>
         <div className="kpw-a mt-2 text-sm tracking-[0.3em] uppercase text-white/60" style={d(1.0)}>{BRAND.partyName} · {BRAND.stateName}</div>
-        <div className="kpw-a mt-4 text-xl text-white/85" style={d(1.4)}>Every voice. One verdict. <span className="text-orange-300">On record.</span></div>
+        <div className="kpw-a mt-4 text-xl text-white/85" style={d(1.4)}>Every voice in Karnataka. One verdict. <span className="text-orange-300">Always on record.</span></div>
         {/* Replay / Sign in only in full screen — inline, the form is right next to the film. */}
         {full && (
           <div className="kpw-a mt-8 flex justify-center gap-3" style={d(2.2)}>
@@ -506,7 +507,11 @@ const pickVoice = () => {
     + (/en[-_]IN/i.test(v.lang) ? 3 : 0) + (/en[-_](GB|US)/i.test(v.lang) ? 1 : 0) - (/desktop|espeak/i.test(v.name) ? 3 : 0);
   return [...vs].filter((v) => /^en/i.test(v.lang)).sort((a, b) => score(b) - score(a))[0] || null;
 };
-const SPEECH_TAIL_MS = 700;
+const SPEECH_TAIL_MS = 350;   // breath after the sentence before the next slide
+const VOICE_MIN_MS = 4500;    // with sound: the slide's animation has landed by now
+// how long a scene must stay up: its reading time when muted, only the
+// animation minimum with sound (the voice decides the rest)
+const minFor = (sceneIdx, isMuted) => (isMuted ? SCENES[sceneIdx].d : Math.min(SCENES[sceneIdx].d, VOICE_MIN_MS));
 
 const LoginDemoFilm = ({ onSignIn }) => {
   const [k, setK] = useState(0);
@@ -521,6 +526,7 @@ const LoginDemoFilm = ({ onSignIn }) => {
   const timer = useRef(null);
   const remaining = useRef(SCENES[0].d);
   const startedAt = useRef(0);
+  const doneBefore = useRef(0);   // ms of this scene played before the last (re)start
   const timerDone = useRef(false);
   const speechDone = useRef(true);
   const kRef = useRef(0); kRef.current = k;
@@ -570,7 +576,7 @@ const LoginDemoFilm = ({ onSignIn }) => {
       if (kRef.current !== scene || mutedRef.current) return;
       const u = new SpeechSynthesisUtterance(text);
       const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; }
-      u.rate = 0.9; u.pitch = 1; u.volume = 1;
+      u.rate = 0.95; u.pitch = 1; u.volume = 1;
       u.onend = done;
       u.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') done(); };
       synth.speak(u);
@@ -579,6 +585,9 @@ const LoginDemoFilm = ({ onSignIn }) => {
     }, 150);
   }, [synth, maybeAdvance]);
 
+  // ms of the current scene played so far (pauses excluded)
+  const inScene = () => doneBefore.current + (startedAt.current ? performance.now() - startedAt.current : 0);
+
   const schedule = useCallback(() => {
     clearTimeout(timer.current);
     startedAt.current = performance.now();
@@ -586,7 +595,8 @@ const LoginDemoFilm = ({ onSignIn }) => {
   }, [maybeAdvance]);
 
   useEffect(() => {
-    remaining.current = SCENES[k].d;
+    remaining.current = minFor(k, mutedRef.current);
+    doneBefore.current = 0; startedAt.current = 0;
     timerDone.current = false;
     if (!paused) schedule();
     speak(SCENES[k].cap);
@@ -597,8 +607,7 @@ const LoginDemoFilm = ({ onSignIn }) => {
   useEffect(() => {
     const t = setInterval(() => {
       if (paused) return;
-      const inScene = SCENES[k].d - remaining.current + (performance.now() - startedAt.current);
-      setElapsed(sceneStart + Math.min(SCENES[k].d, Math.max(0, inScene)));
+      setElapsed(sceneStart + Math.min(SCENES[k].d, Math.max(0, inScene())));
     }, 200);
     return () => clearInterval(t);
   }, [paused, k, sceneStart]);
@@ -608,7 +617,9 @@ const LoginDemoFilm = ({ onSignIn }) => {
       setPaused(false); schedule(); if (synth) synth.resume();
     } else {
       clearTimeout(timer.current);
-      remaining.current = Math.max(0, remaining.current - (performance.now() - startedAt.current));
+      const ran = performance.now() - startedAt.current;
+      remaining.current = Math.max(0, remaining.current - ran);
+      doneBefore.current += ran; startedAt.current = 0;
       setPaused(true); if (synth) synth.pause();
     }
   }, [paused, schedule, synth]);
@@ -624,8 +635,16 @@ const LoginDemoFilm = ({ onSignIn }) => {
   const toggleMute = useCallback(() => {
     const m = !muted;
     setMuted(m); mutedRef.current = m;
+    if (!paused) {
+      const played = inScene();
+      clearTimeout(timer.current);
+      doneBefore.current = played;
+      remaining.current = Math.max(0, minFor(kRef.current, m) - played);
+      timerDone.current = false;
+      schedule();
+    }
     if (m) { clearTimeout(speakTimer.current); clearTimeout(safety.current); if (synth) synth.cancel(); speechDone.current = true; maybeAdvance(); } else { speak(SCENES[kRef.current].cap); }
-  }, [muted, synth, speak, maybeAdvance]);
+  }, [muted, paused, synth, speak, maybeAdvance, schedule]);
 
   const toggleFull = useCallback(() => {
     const el = boxRef.current; if (!el) return;
@@ -661,7 +680,7 @@ const LoginDemoFilm = ({ onSignIn }) => {
   }, [synth]);
 
   const S = SCENES[k];
-  const inScene = elapsed - sceneStart;
+  const sceneMs = elapsed - sceneStart;
   const signIn = () => { if (document.fullscreenElement) document.exitFullscreen?.(); onSignIn?.(); };
   const btn = 'grid place-items-center h-9 w-9 rounded-lg bg-white/10 hover:bg-white/20';
 
@@ -697,7 +716,7 @@ const LoginDemoFilm = ({ onSignIn }) => {
             <div className="flex-1 flex gap-1 mx-1">
               {SCENES.map((s, i) => (
                 <button type="button" key={s.n} title={s.n} onClick={() => jump(i)} className="h-1.5 rounded-full bg-white/15 overflow-hidden" style={{ flex: s.d }}>
-                  <span className="block h-full rounded-full" style={{ background: SAFFRON, width: i < k ? '100%' : i === k ? `${Math.max(0, Math.min(100, (inScene / s.d) * 100))}%` : '0%' }} />
+                  <span className="block h-full rounded-full" style={{ background: SAFFRON, width: i < k ? '100%' : i === k ? `${Math.max(0, Math.min(100, (sceneMs / s.d) * 100))}%` : '0%' }} />
                 </button>
               ))}
             </div>
