@@ -3,6 +3,7 @@ const { DEFAULT_VERTICAL } = require('../config/verticals');
 const { topicFor } = require('../utils/mhTopicLexicon');
 const { interleaveByVertical } = require('../utils/tenantRotation');
 const { responseLooksDoubleEncoded } = require('../utils/textEncoding');
+const { adaptXPayload } = require('../utils/xLegacyAdapter');
 const PDFDocument = require('pdfkit');
 const fs = require('fs');
 const path = require('path');
@@ -539,6 +540,7 @@ const rapidApiGet = async (path, rawParams, maxRetries = 2) => {
             path,
             params,
         }), { label: 'BluGate X search' });
+        adaptXPayload(res.data); // new X layout → legacy layout the parsers read
 
         if (!responseLooksDoubleEncoded(res.data)) return res;
 
@@ -877,12 +879,15 @@ const formatDateForSearch = (dateStr) => {
  * @param {string} startDate - Start date for search (YYYY-MM-DD)
  * @param {string} endDate - End date for search (YYYY-MM-DD)
  */
-const searchMentions = async (handle, limit = 50, startDate = null, endDate = null) => {
+const searchMentions = async (handle, limit = 50, startDate = null, endDate = null, opts = {}) => {
     try {
         const cleanHandle = handle.replace('@', '').trim();
 
         // Build search query with date filters
         let searchQuery = `@${cleanHandle}`;
+        // opts.query: exact search string (e.g. a since_time/until_time window
+        // used by scripts/backfill_x_mentions.js); replaces the date operators below.
+        const exactQuery = typeof opts.query === 'string' && opts.query.trim() ? opts.query.trim() : null;
 
         // Calculate days range to adjust limit
         let daysRange = 1;
@@ -898,19 +903,20 @@ const searchMentions = async (handle, limit = 50, startDate = null, endDate = nu
 
         // Add date filter using Twitter's since: operator only
         // Twitter search works best with just since: (until: can cause issues)
-        if (startDate) {
+        if (exactQuery) {
+            searchQuery = exactQuery;
+        } else if (startDate) {
             const formattedStart = formatDateForSearch(startDate);
             if (formattedStart) {
                 searchQuery += ` since:${formattedStart}`;
             }
         }
 
-
-
         const response = await rapidApiGet('/search', {
             query: searchQuery,
             type: 'Latest',
-            count: adjustedLimit
+            count: adjustedLimit,
+            ...(opts.cursor ? { cursor: opts.cursor } : {})
         });
 
 
@@ -1069,6 +1075,16 @@ const searchMentions = async (handle, limit = 50, startDate = null, endDate = nu
             });
         }
 
+        // Next-page cursor for callers that page (scripts/backfill_x_mentions.js).
+        // Later pages send the cursor in a TimelineReplaceEntry instruction (`entry`), not in `entries`.
+        const cursorCandidates = [...timelineEntries];
+        for (const ins of instructions) {
+            if (Array.isArray(ins?.entries) && ins.entries !== timelineEntries) cursorCandidates.push(...ins.entries);
+            if (ins?.entry) cursorCandidates.push(ins.entry);
+        }
+        const bottom = cursorCandidates.find((e) => /^cursor-bottom/i.test(String(e?.entryId || e?.entry_id || '')) || e?.content?.cursorType === 'Bottom' || e?.content?.cursor_type === 'Bottom');
+        tweets.nextCursor = bottom?.content?.value || null;
+        tweets.pageEntries = timelineEntries.filter((e) => !/^cursor-/i.test(String(e?.entryId || ''))).length;
         return tweets;
     } catch (error) {
         if (error.response) {
